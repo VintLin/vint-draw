@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 28px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 18px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .sec-lbl { font-size: 13px; font-weight: 700; fill: #64748B; }
+      .pill-txt { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .node-title { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+      .node-sub { font-size: 12.5px; font-weight: 500; fill: #64748B; }
+      .chip-blue { font-size: 12.5px; font-weight: 700; fill: #1E40AF; }
+      .bit-0 { font-size: 16px; font-weight: 600; fill: #94A3B8; }
+      .bit-1 { font-size: 16px; font-weight: 800; fill: #1E40AF; }
+      .idx { font-size: 11px; font-weight: 500; fill: #94A3B8; }
+      .branch-no { font-size: 14px; font-weight: 800; fill: #EC4899; }
+      .branch-yes { font-size: 14px; font-weight: 800; fill: #EA580C; }
+      .arrow-lbl { font-size: 12px; font-weight: 600; font-style: italic; fill: #64748B; }
+      .icon-stroke { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC4899"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <!-- Unified Canvas: GTD airy cyan-white + crisp whiteboard frame -->
+  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Unified Header: Top-left Bold Italic Title + Light Gray Subtitle -->
+  <text x="48" y="56" class="t title">Bloom Filter</text>
+  <text x="242" y="56" class="t subtitle">用极小内存快速判断“是否出现过”</text>
+
+  <!-- ==================== PART 1: 写入（切分映射架构 + GTD 胶囊） ==================== -->
+  <text x="48" y="102" class="t sec-lbl">① 写入标记 · 只存 0/1 位数组，不存原数据</text>
+
+  <!-- GTD Solid Blue Entry Pill -->
+  <rect x="48" y="136" width="116" height="40" rx="20" fill="#2563EB"/>
+  <text x="106" y="161" text-anchor="middle" class="mono pill-txt">"apple"</text>
+
+  <!-- Dashed arrows: Input -> 3 Hash chips -->
+  <path d="M 168 150 L 222 128" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <line x1="168" y1="156" x2="222" y2="156" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <path d="M 168 162 L 222 184" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+
+  <!-- 3 Hash Chips -->
+  <rect x="230" y="114" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="270" y="130" text-anchor="middle" class="mono chip-blue">Hash 1</text>
+
+  <rect x="230" y="144" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="270" y="160" text-anchor="middle" class="mono chip-blue">Hash 2</text>
+
+  <rect x="230" y="174" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="270" y="190" text-anchor="middle" class="mono chip-blue">Hash 3</text>
+
+  <!-- Arrow: Hash -> Bit Array -->
+  <line x1="316" y1="156" x2="404" y2="156" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
+  <text x="360" y="146" text-anchor="middle" class="t arrow-lbl">置 1 (1,4,6)</text>
+
+  <!-- Bit Array Container (8 cells) -->
+  <g transform="translate(414, 122)">
+    <text x="248" y="-8" text-anchor="middle" class="t node-sub">位数组 Bit Array（初始全为 0）</text>
+    <!-- 0..7 -->
+    <rect x="0"   y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="29"  y="36" text-anchor="middle" class="mono bit-0">0</text>
+    <text x="29"  y="72" text-anchor="middle" class="mono idx">0</text>
+
+    <rect x="62"  y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="91"  y="36" text-anchor="middle" class="mono bit-1">1</text>
+    <text x="91"  y="72" text-anchor="middle" class="mono idx">1</text>
+
+    <rect x="124" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="153" y="36" text-anchor="middle" class="mono bit-0">0</text>
+    <text x="153" y="72" text-anchor="middle" class="mono idx">2</text>
+
+    <rect x="186" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="215" y="36" text-anchor="middle" class="mono bit-0">0</text>
+    <text x="215" y="72" text-anchor="middle" class="mono idx">3</text>
+
+    <rect x="248" y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="277" y="36" text-anchor="middle" class="mono bit-1">1</text>
+    <text x="277" y="72" text-anchor="middle" class="mono idx">4</text>
+
+    <rect x="310" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="339" y="36" text-anchor="middle" class="mono bit-0">0</text>
+    <text x="339" y="72" text-anchor="middle" class="mono idx">5</text>
+
+    <rect x="372" y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+    <text x="401" y="36" text-anchor="middle" class="mono bit-1">1</text>
+    <text x="401" y="72" text-anchor="middle" class="mono idx">6</text>
+
+    <rect x="434" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="463" y="36" text-anchor="middle" class="mono bit-0">0</text>
+    <text x="463" y="72" text-anchor="middle" class="mono idx">7</text>
+  </g>
+
+  <!-- Subtle Horizontal Divider -->
+  <line x1="48" y1="226" x2="912" y2="226" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+  <!-- ==================== PART 2: 查询分流（GTD 决策分流 + 线稿图标） ==================== -->
+  <text x="48" y="258" class="t sec-lbl">② 查询判定 · 同一组哈希核对位值，得出不对称结论</text>
+
+  <!-- Left: Query Entry + GTD Decision Box -->
+  <rect x="48" y="340" width="112" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="104" y="367" text-anchor="middle" class="t node-title">查新元素</text>
+
+  <line x1="164" y1="362" x2="210" y2="362" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+
+  <!-- GTD Blue-bordered Decision Box -->
+  <rect x="218" y="334" width="156" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.7"/>
+  <text x="296" y="358" text-anchor="middle" class="t" style="font-size:14.5px;font-weight:700;fill:#1E40AF;">对应位全是 1 ？</text>
+  <text x="296" y="378" text-anchor="middle" class="t node-sub">检查 3 个映射位</text>
+
+  <!-- Branch A (Top-Right): NO! Pink Dashed Line (GTD Signature) -->
+  <path d="M 378 346 L 424 346 L 424 314 L 484 314" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-pink)"/>
+  <text x="450" y="304" text-anchor="middle" class="t branch-no">NO!</text>
+
+  <!-- Outcome Card A: 100% 不存在 -->
+  <g transform="translate(492, 268)">
+    <rect width="420" height="96" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5"/>
+    <!-- GTD-style Line-Art Shield Icon (cyan/pink spot fill) -->
+    <g transform="translate(22, 22)">
+      <path d="M 24 4 L 42 11 L 42 26 C 42 38 34 46 24 50 C 14 46 6 38 6 26 L 6 11 Z" fill="#FCE7F3" class="icon-stroke"/>
+      <path d="M 18 21 L 30 33 M 30 21 L 18 33" class="icon-stroke"/>
+    </g>
+    <!-- Copy + Solid Pill -->
+    <text x="86" y="34" class="mono node-title">"pear" → [1, 0, 1]</text>
+    <rect x="266" y="16" width="134" height="28" rx="14" fill="#EC4899"/>
+    <text x="333" y="35" text-anchor="middle" class="t" style="font-size:13px;font-weight:700;fill:#FFFFFF;">100% 不存在</text>
+    <text x="86" y="64" class="t node-sub">任一位为 0 即从未写入，直接拦截</text>
+    <text x="86" y="82" class="t node-sub">零漏报 · 无需穿透到慢速数据库</text>
+  </g>
+
+  <!-- Branch B (Bottom-Right): YES! Orange Dashed Line -->
+  <path d="M 378 378 L 424 378 L 424 432 L 484 432" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-orange)"/>
+  <text x="450" y="422" text-anchor="middle" class="t branch-yes">YES!</text>
+
+  <!-- Outcome Card B: 可能存在 -->
+  <g transform="translate(492, 384)">
+    <rect width="420" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <!-- GTD-style Line-Art Database Cylinder Icon (pastel cyan spot fill) -->
+    <g transform="translate(22, 22)">
+      <ellipse cx="24" cy="12" rx="17" ry="6.5" fill="#E0F7FA" class="icon-stroke"/>
+      <path d="M 7 12 L 7 38 C 7 42 15 45 24 45 C 33 45 41 42 41 38 L 41 12" fill="#FFFFFF" class="icon-stroke"/>
+      <ellipse cx="24" cy="12" rx="17" ry="6.5" fill="#E0F7FA" class="icon-stroke"/>
+      <path d="M 7 25 C 7 29 15 32 24 32 C 33 32 41 29 41 25" fill="none" class="icon-stroke"/>
+    </g>
+    <!-- Copy + Solid Pill -->
+    <text x="86" y="34" class="mono node-title">"grape" → [1, 1, 1]</text>
+    <rect x="266" y="16" width="134" height="28" rx="14" fill="#EA580C"/>
+    <text x="333" y="35" text-anchor="middle" class="t" style="font-size:13px;font-weight:700;fill:#FFFFFF;">可能存在（误判）</text>
+    <text x="86" y="64" class="t node-sub">位值可能被其他元素顺手点亮</text>
+    <text x="86" y="82" class="t node-sub">放行回源查数据库，且标准版不可删除</text>
+  </g>
+
+  <!-- Bottom subtle takeaway bar -->
+  <text x="48" y="514" class="t node-sub">核心取舍：用极小的误判率，换取超低内存与 100% 准确的“不存在”拦截。</text>
+</svg>

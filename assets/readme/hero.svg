@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .pill-txt { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; letter-spacing: 0.4px; }
+      .hero-title { font-size: 36px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .hero-sub { font-size: 15.5px; font-weight: 500; fill: #475569; }
+      .chip { font-size: 12.5px; font-weight: 700; }
+      .cmd { font-size: 12.5px; font-weight: 600; fill: #0F172A; }
+      .mini-title { font-size: 12px; font-weight: 700; fill: #0F172A; }
+      .mini-sub { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .icon { stroke: #1E293B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC4899"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Rounded Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="339" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Column: Identity + Value + Command -->
+  <g transform="translate(48, 44)">
+    <rect x="0" y="0" width="146" height="24" rx="12" fill="#2563EB"/>
+    <text x="73" y="16" text-anchor="middle" class="mono pill-txt">AGENT SKILL · MIT</text>
+
+    <text x="0" y="72" class="t hero-title">vint-draw</text>
+    <text x="0" y="108" class="t hero-sub">8 套纯白极简线稿 SVG 标准蓝图，</text>
+    <text x="0" y="132" class="t hero-sub">把文章里的复杂逻辑压缩成 3 秒可读的自包含技术与方法论配图。</text>
+
+    <!-- 3 Feature Chips -->
+    <rect x="0"   y="158" width="116" height="30" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+    <text x="58"  y="178" text-anchor="middle" class="t chip" style="fill:#1E40AF;">8 大标准蓝图</text>
+
+    <rect x="128" y="158" width="124" height="30" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="190" y="178" text-anchor="middle" class="t chip" style="fill:#166534;">纯白统一画风</text>
+
+    <rect x="264" y="158" width="124" height="30" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+    <text x="326" y="178" text-anchor="middle" class="t chip" style="fill:#9A3412;">系列增量高亮</text>
+
+    <!-- Install Command Pill -->
+    <rect x="0" y="206" width="388" height="40" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="18" y="231" class="mono cmd">$ npx skills add VintLin/vint-draw</text>
+  </g>
+
+  <!-- Right Column: 2x2 Mini Blueprint Specimen Wall -->
+  <g transform="translate(524, 38)">
+    <!-- Mini 1: Linear Steps -->
+    <g transform="translate(0, 0)">
+      <rect width="186" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="14" y="24" class="t mini-title">01 · 横向步骤</text>
+      <rect x="18" y="46" width="32" height="28" rx="5" fill="#E0F7FA" class="icon"/>
+      <polygon points="58,56 64,60 58,64" fill="#1E293B"/>
+      <rect x="72" y="46" width="32" height="28" rx="5" fill="#DBEAFE" class="icon"/>
+      <polygon points="112,56 118,60 112,64" fill="#1E293B"/>
+      <rect x="126" y="46" width="32" height="28" rx="5" fill="#DCFCE7" class="icon"/>
+      <text x="14" y="106" class="t mini-sub">几何线稿 + ▶ 串联</text>
+    </g>
+
+    <!-- Mini 2: Decision Flowchart -->
+    <g transform="translate(202, 0)">
+      <rect width="186" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="14" y="24" class="t mini-title">02 · 决策分流</text>
+      <rect x="20" y="44" width="64" height="22" rx="11" fill="#2563EB"/>
+      <line x1="86" y1="55" x2="116" y2="55" stroke="#EC4899" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-pink)"/>
+      <rect x="122" y="44" width="44" height="22" rx="6" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.3"/>
+      <line x1="52" y1="68" x2="52" y2="86" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+      <rect x="20" y="92" width="64" height="18" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+      <text x="98" y="106" class="t mini-sub">YES / NO 虚线</text>
+    </g>
+
+    <!-- Mini 3: Role Interaction + T-Shape -->
+    <g transform="translate(0, 140)">
+      <rect width="186" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="14" y="24" class="t mini-title">04 · 交互与扩展</text>
+      <circle cx="32" cy="54" r="13" fill="#E0F7FA" class="icon"/>
+      <line x1="48" y1="54" x2="74" y2="54" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="78" y="41" width="28" height="26" rx="5" fill="#FFF7ED" class="icon"/>
+      <line x1="110" y1="54" x2="136" y2="54" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="140" y="41" width="28" height="26" rx="5" fill="#F0FDF4" class="icon"/>
+      <line x1="92" y1="70" x2="92" y2="88" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+      <rect x="64" y="92" width="56" height="18" rx="5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+      <text x="14" y="114" class="t mini-sub">增量高亮</text>
+    </g>
+
+    <!-- Mini 4: Quadrant Matrix -->
+    <g transform="translate(202, 140)">
+      <rect width="186" height="124" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="14" y="24" class="t mini-title">06 · 四象限对比</text>
+      <rect x="26" y="38" width="66" height="32" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+      <rect x="100" y="38" width="66" height="32" rx="6" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.3"/>
+      <rect x="26" y="76" width="66" height="32" rx="6" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.3"/>
+      <rect x="100" y="76" width="66" height="32" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.3"/>
+    </g>
+  </g>
+</svg>

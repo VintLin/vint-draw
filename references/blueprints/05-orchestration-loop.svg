@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .role { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+      .box-lbl { font-size: 16px; font-weight: 800; font-style: italic; fill: #166534; }
+      .node-title { font-size: 16px; font-weight: 700; fill: #1E40AF; }
+      .node-sub { font-size: 12.5px; font-weight: 500; font-style: italic; fill: #64748B; }
+      .arr-lbl { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .arr-en { font-size: 12.5px; font-weight: 500; font-style: italic; fill: #64748B; }
+      .pill { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .icon { stroke: #1E293B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+  </defs>
+
+  <!-- Unified Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Unified Header -->
+  <text x="48" y="52" class="t title">05 · 容器闭环编排图</text>
+  <text x="308" y="52" class="t subtitle">外部角色触发 → 浅绿大容器内环迭代 → 达标退出回传</text>
+
+  <!-- Left Role: User (Unified Line-Art Avatar) -->
+  <g transform="translate(64, 212)">
+    <circle cx="48" cy="48" r="42" fill="#E0F7FA" class="icon"/>
+    <circle cx="48" cy="36" r="14" fill="#FFFFFF" class="icon"/>
+    <path d="M 22 76 C 26 58 70 58 74 76" fill="#FFFFFF" class="icon"/>
+    <text x="48" y="114" text-anchor="middle" class="t role">User</text>
+  </g>
+
+  <!-- Large Green Orchestration Container -->
+  <rect x="274" y="96" width="638" height="404" rx="16" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+  <text x="300" y="130" class="t box-lbl">Agent / 编排容器</text>
+
+  <!-- Entry Arrow: User -> Thought -->
+  <line x1="160" y1="260" x2="354" y2="260" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+  <text x="216" y="248" text-anchor="middle" class="t arr-lbl">任务目标</text>
+
+  <!-- Node 1: 思考 Thought -->
+  <rect x="364" y="216" width="184" height="88" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="456" y="256" text-anchor="middle" class="t node-title">思考 / 规划</text>
+  <text x="456" y="279" text-anchor="middle" class="t node-sub">Thought / Plan</text>
+
+  <!-- Arrow: Thought -> Tools -->
+  <line x1="552" y1="260" x2="684" y2="260" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+  <text x="618" y="248" text-anchor="middle" class="t arr-lbl">行动 <tspan class="arr-en">Action</tspan></text>
+
+  <!-- Node 2: 工具 / 执行 -->
+  <rect x="694" y="216" width="184" height="88" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="786" y="256" text-anchor="middle" class="t" style="font-size:16px;font-weight:700;fill:#9A3412;">工具 / 执行</text>
+  <text x="786" y="279" text-anchor="middle" class="t node-sub">Tools / Execute</text>
+
+  <!-- Observation Feedback Loop (Top dashed orthogonal) -->
+  <path d="M 786 212 L 786 154 L 456 154 L 456 208" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-green)"/>
+  <text x="621" y="144" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700;fill:#166534;">观察 / 重规划回环 <tspan class="arr-en">Observation / Replan</tspan></text>
+
+  <!-- Exit Arrow: Thought -> Final Answer -->
+  <line x1="456" y1="308" x2="456" y2="372" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+  <text x="468" y="346" class="t node-sub">满足验收条件</text>
+
+  <!-- Node 3: 最终交付（实心胶囊强调出口） -->
+  <rect x="364" y="382" width="184" height="68" rx="12" fill="#2563EB"/>
+  <text x="456" y="414" text-anchor="middle" class="t pill">最终答案 / 交付</text>
+  <text x="456" y="434" text-anchor="middle" class="t" style="font-size:12px;fill:#DBEAFE;font-style:italic;">Final Answer</text>
+
+  <!-- Return Arrow: Final Answer -> User -->
+  <path d="M 360 416 L 112 416 L 112 340" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
+  <text x="200" y="406" text-anchor="middle" class="t arr-lbl">返回结果</text>
+</svg>

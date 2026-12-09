@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .axis-main { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .axis-q { font-size: 12.5px; font-weight: 500; font-style: italic; fill: #64748B; }
+      .q-title { font-size: 20px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .q-item { font-size: 13.5px; font-weight: 500; fill: #475569; }
+    </style>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+  </defs>
+
+  <!-- Unified Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Unified Header -->
+  <text x="48" y="52" class="t title">06 · 四象限对比图</text>
+  <text x="276" y="52" class="t subtitle">双正交问句坐标轴 + 四色语义圆角块，厘清方案适用边界</text>
+
+  <!-- Vertical Axis (Left) -->
+  <line x1="158" y1="426" x2="158" y2="112" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-axis)"/>
+  <text x="116" y="264" text-anchor="middle" class="t axis-main" transform="rotate(-90 116 264)">维度 Y（如：上下文优化）</text>
+  <text x="136" y="264" text-anchor="middle" class="t axis-q" transform="rotate(-90 136 264)">系统应该“知道什么”？</text>
+
+  <!-- Horizontal Axis (Bottom) -->
+  <line x1="210" y1="468" x2="852" y2="468" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-axis)"/>
+  <text x="530" y="494" text-anchor="middle" class="t axis-main">维度 X（如：能力 / 行为优化）</text>
+  <text x="530" y="514" text-anchor="middle" class="t axis-q">系统应该“如何去做”？</text>
+
+  <!-- Top-Left Quadrant (Blue) -->
+  <g transform="translate(196, 102)">
+    <rect width="340" height="162" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+    <text x="26" y="44" class="t q-title" style="fill:#1E40AF;">方案 B（高 Y · 低 X）</text>
+    <text x="26" y="80" class="t q-item">- 动态变化的外部信息</text>
+    <text x="26" y="106" class="t q-item">- 广泛的专有知识库</text>
+    <text x="26" y="132" class="t q-item">- 强调事实核查与准确性</text>
+  </g>
+
+  <!-- Top-Right Quadrant (Cyan — Combined) -->
+  <g transform="translate(556, 102)">
+    <rect width="340" height="162" rx="12" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.6"/>
+    <text x="170" y="80" text-anchor="middle" class="t q-title" style="fill:#155E75;">综合形态（All of the above）</text>
+    <text x="170" y="110" text-anchor="middle" class="t q-item">双维度同时拉满，适合复杂生产系统</text>
+  </g>
+
+  <!-- Bottom-Left Quadrant (Orange — Baseline) -->
+  <g transform="translate(196, 282)">
+    <rect width="340" height="162" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
+    <text x="170" y="80" text-anchor="middle" class="t q-title" style="fill:#9A3412;">基础方案 A（低成本起步）</text>
+    <text x="170" y="110" text-anchor="middle" class="t q-item">改动最小，优先验证核心假设</text>
+  </g>
+
+  <!-- Bottom-Right Quadrant (Green) -->
+  <g transform="translate(556, 282)">
+    <rect width="340" height="162" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+    <text x="26" y="44" class="t q-title" style="fill:#166534;">方案 C（低 Y · 高 X）</text>
+    <text x="26" y="82" class="t q-item">- 稳定一致的风格与输出格式</text>
+    <text x="26" y="108" class="t q-item">- 深度固化专业领域行为模式</text>
+  </g>
+</svg>

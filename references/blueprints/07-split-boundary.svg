@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
+      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
+      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
+      .sec-lbl { font-size: 13.5px; font-weight: 700; fill: #475569; }
+      .raw { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .tok { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .code { font-size: 13px; font-weight: 600; fill: #475569; }
+      .arr-lbl { font-size: 12.5px; font-weight: 700; fill: #2563EB; }
+      .warn-lbl { font-size: 12.5px; font-weight: 700; fill: #EC4899; }
+      .note-txt { font-size: 13.5px; font-weight: 600; fill: #166534; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Unified Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Unified Header -->
+  <text x="48" y="52" class="t title">07 · 切分映射与容器边界图</text>
+  <text x="372" y="52" class="t subtitle">展示原始输入如何被拆解、编码，或受限于固定容量边界</text>
+
+  <!-- Step 1: Raw Input Bar -->
+  <text x="48" y="100" class="t sec-lbl">1. 原始输入</text>
+  <rect x="48" y="112" width="864" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480" y="141" text-anchor="middle" class="t raw">“一段连续的原始输入 / 数据流，包含核心片段与超长尾内容”</text>
+
+  <!-- Transform Arrow -->
+  <line x1="480" y1="162" x2="480" y2="198" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <text x="494" y="185" class="t arr-lbl">切分 / 映射器（Tokenizer / Hash）</text>
+
+  <!-- Step 2: Bounded Capacity Container + Overflow Zone -->
+  <text x="48" y="218" class="t sec-lbl">2. 切分单元与容量边界（框内有效 · 框外截断/溢出）</text>
+
+  <!-- Capacity Boundary Box -->
+  <rect x="48" y="232" width="664" height="100" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="7 4"/>
+  <text x="64" y="254" class="t arr-lbl">有效容量上限（Window / Array）</text>
+
+  <!-- 5 Colored Segmented Chips inside Container -->
+  <g transform="translate(64, 266)">
+    <rect x="0"   y="0" width="114" height="48" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="57"  y="29" text-anchor="middle" class="t tok">片段 1</text>
+
+    <rect x="128" y="0" width="114" height="48" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
+    <text x="185" y="29" text-anchor="middle" class="t tok">片段 2</text>
+
+    <rect x="256" y="0" width="114" height="48" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="313" y="29" text-anchor="middle" class="t tok">片段 3</text>
+
+    <rect x="384" y="0" width="114" height="48" rx="8" fill="#E0F7FA" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="441" y="29" text-anchor="middle" class="t tok">片段 4</text>
+
+    <rect x="512" y="0" width="118" height="48" rx="8" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="571" y="29" text-anchor="middle" class="t tok">片段 5</text>
+  </g>
+
+  <!-- Overflow / Truncated Zone (Pink Dashed) -->
+  <rect x="730" y="232" width="182" height="100" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="821" y="254" text-anchor="middle" class="t warn-lbl">超出边界（截断/遗忘）</text>
+  <rect x="750" y="266" width="142" height="48" rx="8" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.4"/>
+  <text x="821" y="295" text-anchor="middle" class="t" style="font-size:14px;font-weight:700;fill:#9D174D;">溢出片段 N</text>
+
+  <!-- Step 3: Mapped Encodings / Output Values -->
+  <line x1="121" y1="336" x2="121" y2="372" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="249" y1="336" x2="249" y2="372" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="377" y1="336" x2="377" y2="372" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="505" y1="336" x2="505" y2="372" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="635" y1="336" x2="635" y2="372" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+
+  <g transform="translate(64, 380)">
+    <rect x="0"   y="0" width="114" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="57"  y="24" text-anchor="middle" class="mono code">ID: 16556</text>
+
+    <rect x="128" y="0" width="114" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="185" y="24" text-anchor="middle" class="mono code">ID: 78214</text>
+
+    <rect x="256" y="0" width="114" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="313" y="24" text-anchor="middle" class="mono code">ID: 54812</text>
+
+    <rect x="384" y="0" width="114" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="441" y="24" text-anchor="middle" class="mono code">ID: 39205</text>
+
+    <rect x="512" y="0" width="118" height="38" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="571" y="24" text-anchor="middle" class="mono code">ID: 91804</text>
+  </g>
+
+  <!-- Bottom Takeaway Callout Bar -->
+  <rect x="48" y="452" width="864" height="48" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="480" y="481" text-anchor="middle" class="t note-txt">核心结论条：一句点破切分粒度、映射规则或容量截断带来的工程影响。</text>
+</svg>
