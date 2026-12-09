@@ -14,7 +14,7 @@
 
 用同一套纯白极简线稿视觉方案，将技术原理与方法论文章中的复杂段落转化为自包含、零外链、明暗背景皆清晰的 SVG 示意图。
 
-## 8 大标准蓝图
+## 核心能力
 
 | # | 架构类型 | 适用场景 | 蓝图源码 |
 | :---: | :--- | :--- | :--- |
@@ -27,8 +27,6 @@
 | **07** | 切分映射与容器边界 | 输入切分、编码映射、容量上限截断 | [`07-split-boundary.svg`](./references/blueprints/07-split-boundary.svg) |
 | **08** | 要点卡片网格 / 痛点栈 | 并列罗列 4 类策略或 3–4 条核心痛点 | [`08-card-grid-stack.svg`](./references/blueprints/08-card-grid-stack.svg) |
 
-## 视觉示例
-
 <p align="center">
   <img src="./references/blueprints/04-role-interaction.svg" width="49%" alt="角色交互与 T 型扩展图蓝图">
   <img src="./references/blueprints/05-orchestration-loop.svg" width="49%" alt="容器闭环编排图蓝图">
@@ -38,21 +36,15 @@
   <img src="./examples/bloom-filter-demo.svg" width="100%" alt="Bloom Filter 实战组合示例：切分映射与决策分流融合">
 </p>
 
-所有配图均使用纯白 `#FFFFFF` 圆角画布、`#E2E8F0` 细外框、左上角斜粗页眉与细黑线浅粉彩几何图标，无需任何外部图片或字体即可独立渲染。
+## 快速开始
 
-## 安装与使用
-
-### 1. 命令行安装
+使用命令行安装，或直接将 `https://github.com/VintLin/vint-draw` 发给 Agent 安装：
 
 ```bash
 npx skills add VintLin/vint-draw
 ```
 
-### 2. 发给 Agent 安装
-
-将仓库地址 `https://github.com/VintLin/vint-draw` 直接发给当前 Agent，说明“帮我安装这个 Skill”。
-
-### 3. 直接调用示例
+调用示例：
 
 ```text
 用 $vint-draw 为这篇文章挑出 3 个最值得画图的段落，并生成纯白底 SVG 配图。
@@ -62,12 +54,11 @@ npx skills add VintLin/vint-draw
 用 $vint-draw 画一张解释 Bloom Filter 写入与查询机制的示意图。
 ```
 
-完整工作流、文案压缩四法、字数预算与交付 QA 清单见 [`SKILL.md`](./SKILL.md)。
+## 架构与边界
 
-## 运行要求与边界
-
-- **运行要求**：纯矢量 SVG 生成与渲染无任何外部工具或 API Key 依赖。
-- **使用边界**：专注技术与方法论逻辑图解（流程图、架构图、对比图、切分图）；不用于写实摄影、复杂人物插画或数据密集型统计报表。
+- 所有配图统一采用纯白 `#FFFFFF` 圆角画布、`#E2E8F0` 细外框、左上角斜粗页眉与细黑线浅粉彩几何图标，零外部图片、零外部字体、零 API Key 依赖。
+- 专注技术与方法论逻辑图解（流程图、架构图、对比图、切分图）；不用于写实摄影、复杂人物插画或数据密集型统计报表。
+- 完整规则与清单：[`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md)。
 
 ## Star History
 

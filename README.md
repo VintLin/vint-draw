@@ -14,7 +14,7 @@
 
 Turn complex technical explanations and methodology prose into self-contained, zero-dependency, pure-white SVG diagrams that stay crisp in both light and dark themes.
 
-## 8 Canonical Blueprints
+## Overview
 
 | # | Archetype | Best For | Blueprint Source |
 | :---: | :--- | :--- | :--- |
@@ -27,8 +27,6 @@ Turn complex technical explanations and methodology prose into self-contained, z
 | **07** | Split Mapping & Boundary | Input chunking, encoding maps, and capacity overflow limits | [`07-split-boundary.svg`](./references/blueprints/07-split-boundary.svg) |
 | **08** | Card Grid / Stack | Parallel 2×2 strategy grids or 3–4 item limitation stacks | [`08-card-grid-stack.svg`](./references/blueprints/08-card-grid-stack.svg) |
 
-## Visual Examples
-
 <p align="center">
   <img src="./references/blueprints/04-role-interaction.svg" width="49%" alt="Role interaction and T-shape extension blueprint">
   <img src="./references/blueprints/05-orchestration-loop.svg" width="49%" alt="Orchestration loop blueprint">
@@ -38,21 +36,15 @@ Turn complex technical explanations and methodology prose into self-contained, z
   <img src="./examples/bloom-filter-demo.svg" width="100%" alt="Bloom Filter composite diagram combining split mapping and decision routing">
 </p>
 
-Every diagram uses a unified pure-white `#FFFFFF` rounded canvas (`#E2E8F0` hairline border), top-left bold-italic title with light-gray subtitle, minimalist `#1E293B` line-art icons, and semantic dashed connectors—rendering identically without external fonts or images.
+## Quick Start
 
-## Install & Quick Start
-
-### Install via CLI
+Install via CLI or send `https://github.com/VintLin/vint-draw` directly to your coding agent:
 
 ```bash
 npx skills add VintLin/vint-draw
 ```
 
-### Install via Agent
-
-Send `https://github.com/VintLin/vint-draw` to your coding agent and ask it to install this Skill.
-
-### Usage Examples
+Usage prompts:
 
 ```text
 Use $vint-draw to pick the 3 highest-leverage sections in this post and generate pure-white SVG diagrams.
@@ -62,12 +54,11 @@ Use $vint-draw to pick the 3 highest-leverage sections in this post and generate
 Use $vint-draw to draw a diagram explaining how a Bloom Filter writes bits and routes queries.
 ```
 
-Full workflow, text-reduction transforms, character budgets, and delivery QA checklist live in [`SKILL.md`](./SKILL.md).
+## Architecture & Boundaries
 
-## Requirements & Boundaries
-
-- **Requirements**: Zero external tools, dependencies, or API keys—outputs pure self-contained SVG.
-- **Boundaries**: Designed for technical and methodology diagrams (flows, architectures, comparisons, boundaries); not for photorealistic imagery, character art, or dense statistical charts.
+- Every diagram uses a unified pure-white `#FFFFFF` rounded canvas (`#E2E8F0` hairline border), top-left bold-italic title with light-gray subtitle, minimalist `#1E293B` line-art icons, and semantic dashed connectors—zero external fonts, images, or API keys.
+- Designed for technical and methodology diagrams (flows, architectures, comparisons, boundaries); not for photorealistic imagery, character art, or dense statistical charts.
+- Full workflow, text-reduction transforms, character budgets, and QA checklist: [`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md).
 
 ## Star History
 
