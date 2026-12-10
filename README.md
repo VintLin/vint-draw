@@ -62,6 +62,10 @@ Use $vint-draw to pick the 3 highest-leverage sections in this post and generate
 Use $vint-draw to draw a diagram explaining how a Bloom Filter writes bits and routes queries.
 ```
 
+```text
+Use $vint-draw to create an interactive 400×320 isometric hairline preview figure for this project card.
+```
+
 Verify any generated SVG for text overflow, overlap, tight padding, and theme parity:
 
 ```bash
@@ -73,7 +77,8 @@ node scripts/verify-svg.mjs --strict path/to/diagram.svg
 - **Single Source of Truth**: Shared tokens live in [`references/design-tokens.json`](./references/design-tokens.json) and canonical `<defs>` / `<style>` in [`references/style-base.svg`](./references/style-base.svg).
 - **Tactile Hairline + Restrained Macaron**: Neutral Zinc dot-grid canvas (`960px` width), subtle tactile card bevels, 4-tone hairline UI motifs ([`references/hairline-motifs.md`](./references/hairline-motifs.md)), and restrained Tailwind macaron accents with automatic `prefers-color-scheme: dark` adaptation.
 - **Zero-Overflow Verification**: Two-row editorial headers eliminate title/subtitle collisions by construction, backed by [`scripts/verify-svg.mjs`](./scripts/verify-svg.mjs).
-- **Full Documentation**: [`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md).
+- **Static & Interactive Hairline Figures**: Secondary mode in [`references/hairline-figures.md`](./references/hairline-figures.md) for text-free `400×320` isometric preview figures (standalone `.svg` or pointer-driven TS/JS with damped `rAF` auto-sleep and `prefers-reduced-motion`).
+- **Full Documentation**: [`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md) · [`references/hairline-figures.md`](./references/hairline-figures.md).
 
 ## Star History
 

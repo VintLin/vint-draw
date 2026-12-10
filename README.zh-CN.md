@@ -62,6 +62,10 @@ npx skills add VintLin/vint-draw
 用 $vint-draw 画一张解释 Bloom Filter 写入与查询机制的示意图。
 ```
 
+```text
+用 $vint-draw 为这个项目卡片绘制一个 400×320 交互式等轴测细线预览图。
+```
+
 对任意生成的 SVG 运行自动几何巡检（检测文字重叠、溢出背景、贴边与双主题变量）：
 
 ```bash
@@ -73,7 +77,8 @@ node scripts/verify-svg.mjs --strict path/to/diagram.svg
 - **单一配置源（SSOT）**：所有色彩、字号、线宽、圆角与明暗双主题变量统一收敛在 [`references/design-tokens.json`](./references/design-tokens.json) 与 [`references/style-base.svg`](./references/style-base.svg)。
 - **极简 Hairline + 微拟物触感**：统一 `960px` 点阵画布、微拟物触感卡片（轻投影 + 顶部 `1px` 内高光）、四档中性 Hairline 线稿与等轴测图元（[`references/hairline-motifs.md`](./references/hairline-motifs.md)），搭配克制的 Tailwind 马卡龙语义色。
 - **结构化防溢出**：双行编辑风页眉从结构上杜绝标题与副标碰撞，并配合 [`scripts/verify-svg.mjs`](./scripts/verify-svg.mjs) 做真实浏览器渲染盒模型校验。
-- **完整规则与清单**：[`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md)。
+- **静态与交互式细线图模式**：通过 [`references/hairline-figures.md`](./references/hairline-figures.md) 按需披露 `400×320` 无文字等轴测细线预览图规范（支持独立 `.svg` 或带指针交互、阻尼 `rAF` 自动休眠与 `prefers-reduced-motion` 的 TS/JS 实现）。
+- **完整规则与清单**：[`SKILL.md`](./SKILL.md) · [`references/diagram-types.md`](./references/diagram-types.md) · [`references/visual-reduction.md`](./references/visual-reduction.md) · [`references/hairline-figures.md`](./references/hairline-figures.md)。
 
 ## Star History
 

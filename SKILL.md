@@ -1,6 +1,6 @@
 ---
 name: vint-draw
-description: Design and draw self-contained, light-first dual-theme SVG article illustrations in one unified tactile-hairline visual style by adapting 16 MECE standardized SVG reference blueprints. Use when adding diagrams to a blog post, converting dense prose into visuals, or redrawing raster charts as SVG.
+description: Design and draw self-contained, light-first dual-theme tactile-hairline visuals: (1) SVG article diagrams from 16 MECE reference blueprints, or (2) text-free isometric hairline figures (static SVG or interactive pointer-driven TS/JS) for project cards and UI previews. Use when illustrating a blog post, redrawing raster charts as SVG, or creating static/interactive hairline preview figures.
 ---
 
 Produce clean, self-contained, **light-first** (with automatic Dark mode adaptation) SVG diagrams in **one unified tactile-hairline visual style** by adapting the **16 MECE canonical SVG reference blueprints** in `references/blueprints/`.
@@ -10,6 +10,12 @@ All diagrams share a single design-token config ([`references/design-tokens.json
 - **Canvas & Typography (Aligned with `vintlin.com`)**: Neutral rounded canvas (`rx="16"`, `viewBox="0 0 960 H"`) with subtle dot-grid texture and a two-row editorial header (`.t-mono` eyebrow → `.t-title` upright title → `.t-sub` subtitle). Strictly uses **only 2 font weights (`400` regular and `500` medium; DM Mono is always `400`)** and canonical `.t-*` classes—**zero `600/700/800` weights and zero inline `font-size`/`font-weight` overrides** (enforced by `scripts/verify-svg.mjs`).
 - **Card Fill/Stroke Mutual Exclusion & Sibling Symmetry**: A card or badge may have **either** a borderless macaron fill (`stroke="none"`) **or** a clean neutral surface (`var(--surface)`) with a hairline stroke—never both colored fill and stroke on the same `<rect>` (enforced by `scripts/verify-svg.mjs`). Sibling parallel cards must share identical slot geometry (same height, same icon column presence/absence, same text `x`). Nested cards/pills inside a tinted card must use `fill="var(--canvas)" stroke="none"` (pure white in Light, pure black `#050505` in Dark) + semantic text color (`.c-*`).
 - **3D Hairline Engine & Clarity > Aesthetics**: For conceptual objects (Hero hub, App window, Layer stack, Card deck, Database), generate exact 3D rounded-hull isometric `<g>` fragments via `scripts/hairline-iso.mjs` (`node scripts/hairline-iso.mjs <hub|matrix|stack|window|deck|database>`). **Never** replace explicit indexed data structures (Bit Arrays `0/1`, Token IDs, Tables) with decorative 3D shapes that obscure indices or values.
+
+## Mode selection
+
+Choose the matching branch before starting:
+- **Article diagrams (default)** — `960px` labeled static `.svg` illustrations from the 16 MECE blueprints: follow **Workflow** below.
+- **Hairline figures (static or interactive)** — `400×320` text-free isometric hairline visuals (standalone `.svg` or pointer-driven TS/JS `FigureFactory`) for project cards, hero previews, or UI/object widgets: read [`references/hairline-figures.md`](references/hairline-figures.md) and follow its spec and verification checklist instead of the 5-step article workflow below.
 
 ## Workflow
 
@@ -52,7 +58,8 @@ Save SVGs to the post's asset directory (e.g. `src/content/posts/<slug>/` and it
 - [`references/design-tokens.json`](references/design-tokens.json) — Machine-readable single source of truth for light/dark colors, typography, radii, strokes, and canvas dimensions.
 - [`references/style-base.svg`](references/style-base.svg) — Canonical `<defs>` + `<style>` block (dot-grid, tactile shadow, arrow markers, light & dark CSS variables).
 - [`references/diagram-types.md`](references/diagram-types.md) — **Read in Step 1 & Step 3.** Maps article logic to the 16 MECE canonical architectures (4 pyramid pillars) and documents diff-highlighting rules.
-- [`references/hairline-motifs.md`](references/hairline-motifs.md) — **Read in Step 3 when drawing UI/hardware/isometric figures.** 4-tone hairline hierarchy, tactile card bevels, and 30° isometric recipes.
+- [`references/hairline-motifs.md`](references/hairline-motifs.md) — **Read in Step 3 when drawing UI/hardware/isometric fragments inside article diagrams.** 4-tone hairline hierarchy, tactile card bevels, and 30° isometric recipes.
+- [`references/hairline-figures.md`](references/hairline-figures.md) — **Read when drawing standalone static or interactive `400×320` hairline figures.** Token ramp, small-card clarity budget, static SVG & interactive TS/JS `rAF` contracts, and QA checklist.
 - [`references/visual-reduction.md`](references/visual-reduction.md) — **Read in Step 2 & Step 4.** Copy-compression transforms, character budgets, layout math, and the 6-item binary QA checklist.
 - [`scripts/verify-svg.mjs`](scripts/verify-svg.mjs) — **Run in Step 4.** Automated headless-Chrome `getBoundingClientRect()` verifier for text overflow, overlap, padding, and dual-theme checks.
 - `references/blueprints/` — The 16 unified-style SVG reference blueprints (`01-linear-steps.svg` through `16-pyramid-rings.svg`).
