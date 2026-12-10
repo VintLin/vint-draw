@@ -1,82 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">08 · 要点卡片网格</title>
+  <desc id="svg-desc">2×2 并列策略触感卡片。</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
-      .lead { font-size: 15px; font-weight: 600; fill: #334155; }
-      .card-title { font-size: 18px; font-weight: 800; fill: #0F172A; }
-      .card-body { font-size: 13.5px; font-weight: 500; fill: #475569; }
-      .tag { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
-      .icon { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
+    </marker>
   </defs>
-
-  <!-- Unified Canvas -->
-  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-
-  <!-- Unified Header -->
-  <text x="48" y="52" class="t title">08 · 要点卡片网格（2×2）</text>
-  <text x="360" y="52" class="t subtitle">并列归类 4 类策略或 3–4 条痛点 · 统一浅底卡 + 极简线稿角标</text>
-
-  <!-- Optional 1-line Lead Sentence -->
-  <text x="48" y="96" class="t lead">一句话导语：点明以下四个并列维度共同解决的核心问题（痛点栈可改为 1×3 浅粉红纵列）。</text>
-
-  <!-- Card 1 (Top-Left · Orange) -->
-  <g transform="translate(48, 124)">
-    <rect width="416" height="176" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
-    <!-- Mini line-art icon top-right -->
-    <g transform="translate(352, 22)">
-      <rect x="4" y="4" width="36" height="36" rx="6" fill="#FFEDD5" class="icon"/>
-      <path d="M 14 22 L 20 28 L 31 15" fill="none" class="icon"/>
-    </g>
-    <rect x="24" y="24" width="56" height="24" rx="12" fill="#EA580C"/>
-    <text x="52" y="40" text-anchor="middle" class="t tag">策略 01</text>
-    <text x="24" y="84" class="t card-title">保存（Write）</text>
-    <text x="24" y="116" class="t card-body">筛选并总结高价值上下文，持久化到内存或磁盘。</text>
-    <text x="24" y="142" class="t card-body">避免重复计算，为跨会话提供稳定记忆。</text>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="438" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">08 · CARD GRID / STACK</text>
+    <text x="44" y="64" class="t-title">要点卡片网格</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
   </g>
 
-  <!-- Card 2 (Top-Right · Blue) -->
-  <g transform="translate(496, 124)">
-    <rect width="416" height="176" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
-    <g transform="translate(352, 22)">
-      <circle cx="20" cy="20" r="14" fill="#DBEAFE" class="icon"/>
-      <line x1="30" y1="30" x2="39" y2="39" class="icon"/>
-    </g>
-    <rect x="24" y="24" width="56" height="24" rx="12" fill="#2563EB"/>
-    <text x="52" y="40" text-anchor="middle" class="t tag">策略 02</text>
-    <text x="24" y="84" class="t card-title">选择（Select）</text>
-    <text x="24" y="116" class="t card-body">按需动态检索与当前任务最相关的片段。</text>
-    <text x="24" y="142" class="t card-body">把有限注意力留给真正关键的输入信号。</text>
+  <g transform="translate(44, 108)">
+    <rect x="0" y="0" width="424" height="142" rx="14" class="card" />
+    <rect x="22" y="22" width="68" height="24" rx="12" fill="var(--amber-fill)" stroke="none" />
+    <text x="56" y="38" text-anchor="middle" class="t-mono-tag c-amber">STEP 01</text>
+    <g transform="translate(382, 36)"><rect x="-12" y="-12" width="24" height="24" rx="6" fill="var(--amber-fill)" stroke="none" /><path d="M -5 0 L -1 4 L 6 -4" class="hl-hi" /></g>
+    <text x="22" y="80" class="t-heading">保存 · Write</text>
+    <text x="22" y="106" class="t-body">持久化高价值上下文</text>
   </g>
-
-  <!-- Card 3 (Bottom-Left · Green) -->
-  <g transform="translate(48, 324)">
-    <rect width="416" height="176" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
-    <g transform="translate(352, 22)">
-      <rect x="6" y="12" width="32" height="20" rx="4" fill="#DCFCE7" class="icon"/>
-      <line x1="22" y1="2" x2="22" y2="10" class="icon"/>
-      <line x1="22" y1="34" x2="22" y2="42" class="icon"/>
-    </g>
-    <rect x="24" y="24" width="56" height="24" rx="12" fill="#16A34A"/>
-    <text x="52" y="40" text-anchor="middle" class="t tag">策略 03</text>
-    <text x="24" y="84" class="t card-title">压缩（Compress）</text>
-    <text x="24" y="116" class="t card-body">提炼冗长的模型输出与工具日志，删去噪声。</text>
-    <text x="24" y="142" class="t card-body">在触达容量上限前主动释放空间。</text>
+  <g transform="translate(492, 108)">
+    <rect x="0" y="0" width="424" height="142" rx="14" class="card" />
+    <rect x="22" y="22" width="68" height="24" rx="12" fill="var(--blue-fill)" stroke="none" />
+    <text x="56" y="38" text-anchor="middle" class="t-mono-tag c-blue">STEP 02</text>
+    <g transform="translate(382, 36)"><circle cx="-2" cy="-2" r="9" fill="var(--blue-fill)" stroke="none" /><circle cx="-2" cy="-2" r="9" class="hl-hi" /><line x1="5" y1="5" x2="12" y2="12" class="hl-hi" /></g>
+    <text x="22" y="80" class="t-heading">选择 · Select</text>
+    <text x="22" y="106" class="t-body">按需检索关键片段</text>
   </g>
-
-  <!-- Card 4 (Bottom-Right · Pink/Purple) -->
-  <g transform="translate(496, 324)">
-    <rect width="416" height="176" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.6"/>
-    <g transform="translate(352, 22)">
-      <rect x="4" y="6" width="16" height="32" rx="4" fill="#FCE7F3" class="icon"/>
-      <rect x="24" y="6" width="16" height="32" rx="4" fill="#FFFFFF" class="icon"/>
-    </g>
-    <rect x="24" y="24" width="56" height="24" rx="12" fill="#EC4899"/>
-    <text x="52" y="40" text-anchor="middle" class="t tag">策略 04</text>
-    <text x="24" y="84" class="t card-title">隔离（Isolate）</text>
-    <text x="24" y="116" class="t card-body">用子任务或独立沙箱切分不同模块的上下文。</text>
-    <text x="24" y="142" class="t card-body">互不干扰，避免错误状态跨环节污染。</text>
+  <g transform="translate(44, 274)">
+    <rect x="0" y="0" width="424" height="142" rx="14" class="card" />
+    <rect x="22" y="22" width="68" height="24" rx="12" fill="var(--emerald-fill)" stroke="none" />
+    <text x="56" y="38" text-anchor="middle" class="t-mono-tag c-emerald">STEP 03</text>
+    <g transform="translate(382, 36)"><line x1="0" y1="-14" x2="0" y2="-6" class="hl-hi" /><rect x="-12" y="-6" width="24" height="12" rx="4" fill="var(--emerald-fill)" stroke="none" /><line x1="0" y1="6" x2="0" y2="14" class="hl-hi" /></g>
+    <text x="22" y="80" class="t-heading">压缩 · Compress</text>
+    <text x="22" y="106" class="t-body">提炼日志释放窗口</text>
+  </g>
+  <g transform="translate(492, 274)">
+    <rect x="0" y="0" width="424" height="142" rx="14" class="card" />
+    <rect x="22" y="22" width="68" height="24" rx="12" fill="var(--rose-fill)" stroke="none" />
+    <text x="56" y="38" text-anchor="middle" class="t-mono-tag c-rose">STEP 04</text>
+    <g transform="translate(382, 36)"><rect x="-13" y="-11" width="10" height="22" rx="3" fill="var(--rose-fill)" stroke="none" /><rect x="3" y="-11" width="10" height="22" rx="3" class="hl-plate" /></g>
+    <text x="22" y="80" class="t-heading">隔离 · Isolate</text>
+    <text x="22" y="106" class="t-body">独立沙箱避免污染</text>
   </g>
 </svg>

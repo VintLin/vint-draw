@@ -1,167 +1,254 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Bloom Filter 布隆过滤器</title>
+  <desc id="svg-desc">清晰的 0/1 索引位数组配合 3D Hairline 数据库图标与手绘荧光笔结论。</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .mono { font-family: "DM Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
-      .title { font-size: 28px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .subtitle { font-size: 18px; font-weight: 500; font-style: italic; fill: #94A3B8; }
-      .sec-lbl { font-size: 13px; font-weight: 700; fill: #64748B; }
-      .pill-txt { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
-      .node-title { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
-      .node-sub { font-size: 12.5px; font-weight: 500; fill: #64748B; }
-      .chip-blue { font-size: 12.5px; font-weight: 700; fill: #1E40AF; }
-      .bit-0 { font-size: 16px; font-weight: 600; fill: #94A3B8; }
-      .bit-1 { font-size: 16px; font-weight: 800; fill: #1E40AF; }
-      .idx { font-size: 11px; font-weight: 500; fill: #94A3B8; }
-      .branch-no { font-size: 14px; font-weight: 800; fill: #EC4899; }
-      .branch-yes { font-size: 14px; font-weight: 800; fill: #EA580C; }
-      .arrow-lbl { font-size: 12px; font-weight: 600; font-style: italic; fill: #64748B; }
-      .icon-stroke { stroke: #1E293B; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
     </marker>
-    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
     </marker>
-    <marker id="arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EC4899"/>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
     </marker>
-    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
     </marker>
   </defs>
-
-  <!-- Unified Canvas: GTD airy cyan-white + crisp whiteboard frame -->
-  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-
-  <!-- Unified Header: Top-left Bold Italic Title + Light Gray Subtitle -->
-  <text x="48" y="56" class="t title">Bloom Filter</text>
-  <text x="242" y="56" class="t subtitle">用极小内存快速判断“是否出现过”</text>
-
-  <!-- ==================== PART 1: 写入（切分映射架构 + GTD 胶囊） ==================== -->
-  <text x="48" y="102" class="t sec-lbl">① 写入标记 · 只存 0/1 位数组，不存原数据</text>
-
-  <!-- GTD Solid Blue Entry Pill -->
-  <rect x="48" y="136" width="116" height="40" rx="20" fill="#2563EB"/>
-  <text x="106" y="161" text-anchor="middle" class="mono pill-txt">"apple"</text>
-
-  <!-- Dashed arrows: Input -> 3 Hash chips -->
-  <path d="M 168 150 L 222 128" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
-  <line x1="168" y1="156" x2="222" y2="156" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
-  <path d="M 168 162 L 222 184" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
-
-  <!-- 3 Hash Chips -->
-  <rect x="230" y="114" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
-  <text x="270" y="130" text-anchor="middle" class="mono chip-blue">Hash 1</text>
-
-  <rect x="230" y="144" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
-  <text x="270" y="160" text-anchor="middle" class="mono chip-blue">Hash 2</text>
-
-  <rect x="230" y="174" width="80" height="24" rx="6" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
-  <text x="270" y="190" text-anchor="middle" class="mono chip-blue">Hash 3</text>
-
-  <!-- Arrow: Hash -> Bit Array -->
-  <line x1="316" y1="156" x2="404" y2="156" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/>
-  <text x="360" y="146" text-anchor="middle" class="t arrow-lbl">置 1 (1,4,6)</text>
-
-  <!-- Bit Array Container (8 cells) -->
-  <g transform="translate(414, 122)">
-    <text x="248" y="-8" text-anchor="middle" class="t node-sub">位数组 Bit Array（初始全为 0）</text>
-    <!-- 0..7 -->
-    <rect x="0"   y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="29"  y="36" text-anchor="middle" class="mono bit-0">0</text>
-    <text x="29"  y="72" text-anchor="middle" class="mono idx">0</text>
-
-    <rect x="62"  y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
-    <text x="91"  y="36" text-anchor="middle" class="mono bit-1">1</text>
-    <text x="91"  y="72" text-anchor="middle" class="mono idx">1</text>
-
-    <rect x="124" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="153" y="36" text-anchor="middle" class="mono bit-0">0</text>
-    <text x="153" y="72" text-anchor="middle" class="mono idx">2</text>
-
-    <rect x="186" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="215" y="36" text-anchor="middle" class="mono bit-0">0</text>
-    <text x="215" y="72" text-anchor="middle" class="mono idx">3</text>
-
-    <rect x="248" y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
-    <text x="277" y="36" text-anchor="middle" class="mono bit-1">1</text>
-    <text x="277" y="72" text-anchor="middle" class="mono idx">4</text>
-
-    <rect x="310" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="339" y="36" text-anchor="middle" class="mono bit-0">0</text>
-    <text x="339" y="72" text-anchor="middle" class="mono idx">5</text>
-
-    <rect x="372" y="4" width="58" height="52" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
-    <text x="401" y="36" text-anchor="middle" class="mono bit-1">1</text>
-    <text x="401" y="72" text-anchor="middle" class="mono idx">6</text>
-
-    <rect x="434" y="4" width="58" height="52" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-    <text x="463" y="36" text-anchor="middle" class="mono bit-0">0</text>
-    <text x="463" y="72" text-anchor="middle" class="mono idx">7</text>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="509" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="508" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">COMPOSITE · 07 SPLIT + 02 DECISION</text>
+    <text x="44" y="64" class="t-title">Bloom Filter</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
   </g>
 
-  <!-- Subtle Horizontal Divider -->
-  <line x1="48" y1="226" x2="912" y2="226" stroke="#E2E8F0" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <text x="44" y="110" class="t-mono-tag">01 · WRITE</text>
 
-  <!-- ==================== PART 2: 查询分流（GTD 决策分流 + 线稿图标） ==================== -->
-  <text x="48" y="258" class="t sec-lbl">② 查询判定 · 同一组哈希核对位值，得出不对称结论</text>
-
-  <!-- Left: Query Entry + GTD Decision Box -->
-  <rect x="48" y="340" width="112" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="104" y="367" text-anchor="middle" class="t node-title">查新元素</text>
-
-  <line x1="164" y1="362" x2="210" y2="362" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
-
-  <!-- GTD Blue-bordered Decision Box -->
-  <rect x="218" y="334" width="156" height="56" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.7"/>
-  <text x="296" y="358" text-anchor="middle" class="t" style="font-size:14.5px;font-weight:700;fill:#1E40AF;">对应位全是 1 ？</text>
-  <text x="296" y="378" text-anchor="middle" class="t node-sub">检查 3 个映射位</text>
-
-  <!-- Branch A (Top-Right): NO! Pink Dashed Line (GTD Signature) -->
-  <path d="M 378 346 L 424 346 L 424 314 L 484 314" fill="none" stroke="#EC4899" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-pink)"/>
-  <text x="450" y="304" text-anchor="middle" class="t branch-no">NO!</text>
-
-  <!-- Outcome Card A: 100% 不存在 -->
-  <g transform="translate(492, 268)">
-    <rect width="420" height="96" rx="12" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5"/>
-    <!-- GTD-style Line-Art Shield Icon (cyan/pink spot fill) -->
-    <g transform="translate(22, 22)">
-      <path d="M 24 4 L 42 11 L 42 26 C 42 38 34 46 24 50 C 14 46 6 38 6 26 L 6 11 Z" fill="#FCE7F3" class="icon-stroke"/>
-      <path d="M 18 21 L 30 33 M 30 21 L 18 33" class="icon-stroke"/>
-    </g>
-    <!-- Copy + Solid Pill -->
-    <text x="86" y="34" class="mono node-title">"pear" → [1, 0, 1]</text>
-    <rect x="266" y="16" width="134" height="28" rx="14" fill="#EC4899"/>
-    <text x="333" y="35" text-anchor="middle" class="t" style="font-size:13px;font-weight:700;fill:#FFFFFF;">100% 不存在</text>
-    <text x="86" y="64" class="t node-sub">任一位为 0 即从未写入，直接拦截</text>
-    <text x="86" y="82" class="t node-sub">零漏报 · 无需穿透到慢速数据库</text>
+  <g transform="translate(44, 152)">
+    <rect x="0" y="0" width="104" height="38" rx="19" fill="var(--blue-solid)" stroke="none" />
+    <text x="52" y="23" text-anchor="middle" class="t-pill">"apple"</text>
   </g>
 
-  <!-- Branch B (Bottom-Right): YES! Orange Dashed Line -->
-  <path d="M 378 378 L 424 378 L 424 432 L 484 432" fill="none" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-orange)"/>
-  <text x="450" y="422" text-anchor="middle" class="t branch-yes">YES!</text>
+  <path d="M 154 166 L 210 144" stroke="var(--blue-stroke)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-blue)" />
+  <path d="M 154 171 H 210" stroke="var(--blue-stroke)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-blue)" />
+  <path d="M 154 176 L 210 198" stroke="var(--blue-stroke)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-blue)" />
 
-  <!-- Outcome Card B: 可能存在 -->
-  <g transform="translate(492, 384)">
-    <rect width="420" height="96" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.5"/>
-    <!-- GTD-style Line-Art Database Cylinder Icon (pastel cyan spot fill) -->
-    <g transform="translate(22, 22)">
-      <ellipse cx="24" cy="12" rx="17" ry="6.5" fill="#E0F7FA" class="icon-stroke"/>
-      <path d="M 7 12 L 7 38 C 7 42 15 45 24 45 C 33 45 41 42 41 38 L 41 12" fill="#FFFFFF" class="icon-stroke"/>
-      <ellipse cx="24" cy="12" rx="17" ry="6.5" fill="#E0F7FA" class="icon-stroke"/>
-      <path d="M 7 25 C 7 29 15 32 24 32 C 33 32 41 29 41 25" fill="none" class="icon-stroke"/>
-    </g>
-    <!-- Copy + Solid Pill -->
-    <text x="86" y="34" class="mono node-title">"grape" → [1, 1, 1]</text>
-    <rect x="266" y="16" width="134" height="28" rx="14" fill="#EA580C"/>
-    <text x="333" y="35" text-anchor="middle" class="t" style="font-size:13px;font-weight:700;fill:#FFFFFF;">可能存在（误判）</text>
-    <text x="86" y="64" class="t node-sub">位值可能被其他元素顺手点亮</text>
-    <text x="86" y="82" class="t node-sub">放行回源查数据库，且标准版不可删除</text>
+  
+  <g transform="translate(218, 128)">
+    <rect x="0" y="0" width="82" height="24" rx="6" fill="var(--blue-fill)" stroke="none" />
+    <text x="41" y="16" text-anchor="middle" class="t-mono-tag c-blue">Hash 1</text>
+  </g>
+  <g transform="translate(218, 158)">
+    <rect x="0" y="0" width="82" height="24" rx="6" fill="var(--blue-fill)" stroke="none" />
+    <text x="41" y="16" text-anchor="middle" class="t-mono-tag c-blue">Hash 2</text>
+  </g>
+  <g transform="translate(218, 188)">
+    <rect x="0" y="0" width="82" height="24" rx="6" fill="var(--blue-fill)" stroke="none" />
+    <text x="41" y="16" text-anchor="middle" class="t-mono-tag c-blue">Hash 3</text>
   </g>
 
-  <!-- Bottom subtle takeaway bar -->
-  <text x="48" y="514" class="t node-sub">核心取舍：用极小的误判率，换取超低内存与 100% 准确的“不存在”拦截。</text>
+  <path d="M 308 171 H 410" stroke="var(--blue-stroke)" stroke-width="1.25" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-blue)" />
+  <text x="359" y="160" text-anchor="middle" class="t-mono-tag c-blue">置 1 (1,4,6)</text>
+
+  <text x="665" y="130" text-anchor="middle" class="t-mono-tag">BIT ARRAY · 初始全为 0</text>
+  
+  <g transform="translate(420, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" class="card" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-muted">0</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">0</text>
+  </g>
+  <g transform="translate(482, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" fill="var(--blue-fill)" stroke="none" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-blue">1</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">1</text>
+  </g>
+  <g transform="translate(544, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" class="card" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-muted">0</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">2</text>
+  </g>
+  <g transform="translate(606, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" class="card" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-muted">0</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">3</text>
+  </g>
+  <g transform="translate(668, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" fill="var(--blue-fill)" stroke="none" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-blue">1</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">4</text>
+  </g>
+  <g transform="translate(730, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" class="card" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-muted">0</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">5</text>
+  </g>
+  <g transform="translate(792, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" fill="var(--blue-fill)" stroke="none" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-blue">1</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">6</text>
+  </g>
+  <g transform="translate(854, 144)">
+    <rect x="0" y="0" width="54" height="54" rx="10" class="card" />
+    <text x="27" y="33" text-anchor="middle" class="t-mono-lg c-muted">0</text>
+    <text x="27" y="72" text-anchor="middle" class="t-mono-tag">7</text>
+  </g>
+
+  <line x1="44" y1="246" x2="916" y2="246" stroke="var(--border)" stroke-width="1" stroke-dasharray="5 5" />
+
+  <text x="44" y="274" class="t-mono-tag">02 · QUERY</text>
+
+  <g transform="translate(44, 330)">
+    <rect x="0" y="0" width="108" height="44" rx="10" class="card" />
+    <text x="54" y="27" text-anchor="middle" class="t-heading">查新元素</text>
+  </g>
+  <path d="M 164 346 L 170 352 L 164 358" class="chevron" />
+
+  <g transform="translate(184, 326)">
+    <rect x="0" y="0" width="154" height="52" rx="12" fill="var(--blue-fill)" stroke="none" />
+    <text x="77" y="31" text-anchor="middle" class="t-heading c-blue">对应位全为 1？</text>
+  </g>
+
+  <path d="M 338 340 H 416 V 312 H 496" stroke="var(--rose-stroke)" stroke-width="1.25" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-rose)" />
+  <text x="456" y="302" text-anchor="middle" class="t-mono c-rose">NO</text>
+
+  <path d="M 338 364 H 416 V 404 H 496" stroke="var(--amber-stroke)" stroke-width="1.25" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-amber)" />
+  <text x="456" y="424" text-anchor="middle" class="t-mono c-amber">YES</text>
+
+  <!-- Symmetric Sibling Outcome Cards: same height (76), same 3D icon slot (cx=46), same text x (90), nested canvas pills -->
+  <g transform="translate(504, 274)">
+    <rect x="0" y="0" width="412" height="76" rx="12" fill="var(--rose-fill)" stroke="none" />
+    <g data-hairline-component="block">
+<path d="M24 40L24.47 39.13L25.45 38.37L40.87 29.81L42.27 29.24L43.95 28.92L45.75 28.87L47.49 29.1L49 29.6L66.12 37.3L67.26 38L67.9 38.85L68 39.75L68 44.73L67.53 45.6L66.55 46.36L51.13 54.92L49.73 55.49L48.05 55.81L46.25 55.86L44.51 55.62L43 55.13L25.88 47.43L24.74 46.73L24.1 45.88L24 44.98Z" class="hl-sil" />
+<path d="M68 39.75L67.53 40.62L66.55 41.37L51.13 49.93L49.73 50.5L48.05 50.82L46.25 50.87L44.51 50.64L43 50.15L25.88 42.44L24.74 41.74L24.1 40.9" class="hl-lo-line" />
+<path d="M27.77 33.72L28.18 32.96L29.04 32.3L41.56 25.34L42.79 24.84L44.26 24.56L45.83 24.52L47.36 24.72L48.68 25.15L62.59 31.42L63.58 32.03L64.15 32.76L64.23 33.55L64.23 38.54L63.82 39.3L62.96 39.96L50.44 46.92L49.21 47.42L47.74 47.7L46.17 47.74L44.64 47.54L43.32 47.11L29.41 40.84L28.42 40.23L27.85 39.49L27.77 38.71Z" class="hl-hi-plate" />
+<path d="M50.44 41.93L49.21 42.43L47.74 42.71L46.17 42.75L44.64 42.55L43.32 42.12L29.41 35.85L28.42 35.24L27.85 34.51L27.77 33.72L28.18 32.96L29.04 32.3L41.56 25.34L42.79 24.84L44.26 24.56L45.83 24.52L47.36 24.72L48.68 25.15L62.59 31.42L63.58 32.03L64.15 32.76L64.23 33.55L63.82 34.31L62.96 34.98Z" fill="var(--rose-fill)" stroke="none" />
+<path d="M64.23 33.55L63.82 34.31L62.96 34.98L50.44 41.93L49.21 42.43L47.74 42.71L46.17 42.75L44.64 42.55L43.32 42.12L29.41 35.85L28.42 35.24L27.85 34.51" class="hl-edge-line" />
+<path d="M45.57 29.57L46.43 37.7" stroke="var(--rose-text)" stroke-width="1.25" stroke-linecap="round" fill="none" />
+<path d="M54.13 33.42L37.87 33.85" stroke="var(--rose-text)" stroke-width="1.25" stroke-linecap="round" fill="none" />
+</g>
+    <text x="90" y="32" class="t-mono-ink">"pear" → [1, 0, 1]</text>
+    <text x="90" y="54" class="t-body">任一位为 0，直接拦截</text>
+    <rect x="276" y="25" width="116" height="26" rx="13" fill="var(--canvas)" stroke="none" />
+    <text x="334" y="42" text-anchor="middle" class="t-tag c-rose">100% 不存在</text>
+  </g>
+
+  <g transform="translate(504, 366)">
+    <rect x="0" y="0" width="412" height="76" rx="12" fill="var(--amber-fill)" stroke="none" />
+    <g data-hairline-component="database">
+<path d="M30.18 42.16L30.25 40.91L30.7 39.69L31.53 38.52L32.72 37.43L34.23 36.44L36.03 35.59L38.08 34.88L40.32 34.35L42.71 33.99L45.17 33.83L47.66 33.86L50.1 34.09L52.44 34.51L54.63 35.1L56.6 35.86L58.31 36.76L59.72 37.78L60.79 38.9L61.49 40.09L61.82 41.33L61.82 48.19L61.75 49.43L61.3 50.65L60.47 51.82L59.28 52.91L57.77 53.9L55.97 54.76L53.92 55.46L51.68 55.99L49.29 56.35L46.83 56.51L44.34 56.48L41.9 56.25L39.56 55.84L37.37 55.24L35.4 54.49L33.69 53.58L32.28 52.56L31.21 51.44L30.51 50.25L30.18 49.01Z" class="hl-sil" />
+<path d="M61.75 42.57L61.3 43.79L60.47 44.96L59.28 46.05L57.77 47.04L55.97 47.9L53.92 48.6L51.68 49.14L49.29 49.49L46.83 49.65L44.34 49.62L41.9 49.39L39.56 48.98L37.37 48.38L35.4 47.63L33.69 46.73L32.28 45.7L31.21 44.58L30.51 43.39L30.18 42.16" class="hl-lo-line" />
+<path d="M30.18 35.3L30.25 34.05L30.7 32.83L31.53 31.66L32.72 30.57L34.23 29.58L36.03 28.73L38.08 28.02L40.32 27.49L42.71 27.14L45.17 26.97L47.66 27.01L50.1 27.23L52.44 27.65L54.63 28.24L56.6 29L58.31 29.9L59.72 30.92L60.79 32.04L61.49 33.24L61.82 34.47L61.82 41.33L61.75 42.57L61.3 43.79L60.47 44.96L59.28 46.05L57.77 47.04L55.97 47.9L53.92 48.6L51.68 49.14L49.29 49.49L46.83 49.65L44.34 49.62L41.9 49.39L39.56 48.98L37.37 48.38L35.4 47.63L33.69 46.73L32.28 45.7L31.21 44.58L30.51 43.39L30.18 42.16Z" class="hl-sil" />
+<path d="M61.75 35.71L61.3 36.93L60.47 38.1L59.28 39.2L57.77 40.18L55.97 41.04L53.92 41.74L51.68 42.28L49.29 42.63L46.83 42.79L44.34 42.76L41.9 42.53L39.56 42.12L37.37 41.52L35.4 40.77L33.69 39.87L32.28 38.84L31.21 37.72L30.51 36.53L30.18 35.3" class="hl-crease" />
+<path d="M30.18 28.44L30.25 27.2L30.7 25.97L31.53 24.8L32.72 23.71L34.23 22.72L36.03 21.87L38.08 21.16L40.32 20.63L42.71 20.28L45.17 20.11L47.66 20.15L50.1 20.37L52.44 20.79L54.63 21.38L56.6 22.14L58.31 23.04L59.72 24.06L60.79 25.19L61.49 26.38L61.82 27.61L61.82 34.47L61.75 35.71L61.3 36.93L60.47 38.1L59.28 39.2L57.77 40.18L55.97 41.04L53.92 41.74L51.68 42.28L49.29 42.63L46.83 42.79L44.34 42.76L41.9 42.53L39.56 42.12L37.37 41.52L35.4 40.77L33.69 39.87L32.28 38.84L31.21 37.72L30.51 36.53L30.18 35.3Z" class="hl-hi-plate" />
+<path d="M57.77 33.32L55.97 34.18L53.92 34.88L51.68 35.42L49.29 35.77L46.83 35.93L44.34 35.9L41.9 35.67L39.56 35.26L37.37 34.67L35.4 33.91L33.69 33.01L32.28 31.98L31.21 30.86L30.51 29.67L30.18 28.44L30.25 27.2L30.7 25.97L31.53 24.8L32.72 23.71L34.23 22.72L36.03 21.87L38.08 21.16L40.32 20.63L42.71 20.28L45.17 20.11L47.66 20.15L50.1 20.37L52.44 20.79L54.63 21.38L56.6 22.14L58.31 23.04L59.72 24.06L60.79 25.19L61.49 26.38L61.82 27.61L61.75 28.85L61.3 30.07L60.47 31.24L59.28 32.34Z" fill="var(--amber-fill)" stroke="none" />
+<path d="M61.75 28.85L61.3 30.07L60.47 31.24L59.28 32.34L57.77 33.32L55.97 34.18L53.92 34.88L51.68 35.42L49.29 35.77L46.83 35.93L44.34 35.9L41.9 35.67L39.56 35.26L37.37 34.67L35.4 33.91L33.69 33.01L32.28 31.98L31.21 30.86L30.51 29.67L30.18 28.44" class="hl-edge-line" />
+</g>
+    <text x="90" y="32" class="t-mono-ink">"grape" → [1, 1, 1]</text>
+    <text x="90" y="54" class="t-body">放行回源查数据库</text>
+    <rect x="276" y="25" width="116" height="26" rx="13" fill="var(--canvas)" stroke="none" />
+    <text x="334" y="42" text-anchor="middle" class="t-tag c-amber">可能存在</text>
+  </g>
+
+  <text x="44" y="482" class="t-body">极小误判率换取</text>
+  <g aria-hidden="true">
+    <path d="M140.3 475.3 C190.0 473.9, 238.0 475.0, 303.5 475.5" class="ds-marker-path" stroke-width="11.2" />
+    <path d="M300.0 477.0 C254.0 480.0, 206.0 477.7, 140.7 480.0" class="ds-marker-path" stroke-width="11.2" />
+  </g>
+  <text x="222" y="482" text-anchor="middle" class="t-marker">100% 准确的“不存在”拦截</text>
 </svg>

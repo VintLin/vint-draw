@@ -1,77 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">05 · 容器闭环编排</title>
+  <desc id="svg-desc">Agent 思考-执行-观察闭环编排。</desc>
   <defs>
-    <style>
-      .t { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif; }
-      .title { font-size: 26px; font-weight: 800; font-style: italic; fill: #0F172A; }
-      .subtitle { font-size: 16.5px; font-weight: 500; font-style: italic; fill: #94A3B8; }
-      .role { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
-      .box-lbl { font-size: 16px; font-weight: 800; font-style: italic; fill: #166534; }
-      .node-title { font-size: 16px; font-weight: 700; fill: #1E40AF; }
-      .node-sub { font-size: 12.5px; font-weight: 500; font-style: italic; fill: #64748B; }
-      .arr-lbl { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
-      .arr-en { font-size: 12.5px; font-weight: 500; font-style: italic; fill: #64748B; }
-      .pill { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
-      .icon { stroke: #1E293B; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    </style>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.85" fill="var(--grid-dot)" />
+    </pattern>
+    <filter id="tactile-shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#09090B" flood-opacity="0.05" />
+    </filter>
+    <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--connector)" />
     </marker>
-    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--blue-stroke)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber-stroke)" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--emerald-stroke)" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--rose-stroke)" />
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--violet-stroke)" />
     </marker>
   </defs>
-
-  <!-- Unified Canvas -->
-  <rect x="0.5" y="0.5" width="959" height="539" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-
-  <!-- Unified Header -->
-  <text x="48" y="52" class="t title">05 · 容器闭环编排图</text>
-  <text x="308" y="52" class="t subtitle">外部角色触发 → 浅绿大容器内环迭代 → 达标退出回传</text>
-
-  <!-- Left Role: User (Unified Line-Art Avatar) -->
-  <g transform="translate(64, 212)">
-    <circle cx="48" cy="48" r="42" fill="#E0F7FA" class="icon"/>
-    <circle cx="48" cy="36" r="14" fill="#FFFFFF" class="icon"/>
-    <path d="M 22 76 C 26 58 70 58 74 76" fill="#FFFFFF" class="icon"/>
-    <text x="48" y="114" text-anchor="middle" class="t role">User</text>
+  <style>
+    :root {
+      --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
+      --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
+      --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
+      --ink: #09090B; --body: #5C5C66; --muted: #71717A; --subtle: #A1A1AA;
+      --marker: #FFD43B; --marker-ink: #09090B;
+      --border: rgba(9, 9, 11, 0.09); --border-strong: rgba(9, 9, 11, 0.17); --connector: #5C5C66;
+      --hl-hi: #232327; --hl-edge: #A4A4AC; --hl-mid: #C3C3C9; --hl-lo: #E0E0E4; --hl-plate: #FFFFFF;
+      --blue-fill: #EFF6FF; --blue-strong: #DBEAFE; --blue-stroke: #60A5FA; --blue-solid: #2563EB; --blue-text: #1D4ED8;
+      --amber-fill: #FFFBEB; --amber-strong: #FEF3C7; --amber-stroke: #F59E0B; --amber-solid: #D97706; --amber-text: #B45309;
+      --emerald-fill: #ECFDF5; --emerald-strong: #D1FAE5; --emerald-stroke: #34D399; --emerald-solid: #059669; --emerald-text: #047857;
+      --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
+      --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
+      --on-solid: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --marker: #FFD43B; --marker-ink: #18181B;
+        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+        --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+        --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+        --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+        --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      }
+    }
+    svg[data-theme="dark"] {
+      --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
+      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
+      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --marker: #FFD43B; --marker-ink: #18181B;
+      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
+      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
+      --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
+      --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
+      --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
+      --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+    }
+    svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
+    text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
+    .t-display { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; fill: var(--ink); }
+    .t-title { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-heading { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; fill: var(--ink); }
+    .t-body { font-size: 13px; font-weight: 400; fill: var(--body); }
+    .t-sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .t-pill { font-size: 12.5px; font-weight: 500; fill: var(--on-solid); }
+    .t-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.01em; fill: var(--body); }
+    .t-mono { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-ink { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 400; letter-spacing: 0.02em; fill: var(--ink); }
+    .t-mono-tag { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.02em; fill: var(--muted); }
+    .t-mono-lg { font-family: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace; font-size: 15px; font-weight: 400; fill: var(--ink); }
+    .t-marker { font-size: 13px; font-weight: 400; fill: var(--marker-ink); }
+    /* 1:1 vintlin.com .ds-marker two-pass hand-drawn highlighter stroke */
+    .ds-marker-path { fill: none; stroke: var(--marker); }
+    .c-ink { fill: var(--ink); } .c-body { fill: var(--body); } .c-muted { fill: var(--muted); }
+    .c-blue { fill: var(--blue-text); } .c-amber { fill: var(--amber-text); } .c-emerald { fill: var(--emerald-text); } .c-rose { fill: var(--rose-text); } .c-violet { fill: var(--violet-text); }
+    .card { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; filter: url(#tactile-shadow); }
+    .card-subtle { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
+    .conn { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+    .conn-dash { fill: none; stroke: var(--connector); stroke-width: 1.15; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+    .chevron { fill: none; stroke: var(--connector); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .hl-hi { fill: none; stroke: var(--hl-hi); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-edge { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-mid { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-lo { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .hl-plate { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    /* 1:1 @lucasmarkes/hairline 3D isometric classes */
+    .hl-sil { fill: var(--hl-plate); stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-plate { fill: var(--hl-plate); stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-plate { fill: var(--hl-plate); stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-crease { fill: none; stroke: var(--hl-mid); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-edge-line { fill: none; stroke: var(--hl-edge); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-hi-line { fill: none; stroke: var(--hl-hi); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .hl-lo-line { fill: none; stroke: var(--hl-lo); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="var(--canvas)" stroke="var(--canvas-border)" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="498" rx="13.5" fill="url(#dot-grid)" />
+  <g id="header">
+    <text x="44" y="38" class="t-mono">05 · ORCHESTRATION LOOP</text>
+    <text x="44" y="64" class="t-title">闭环编排</text>
+    <line x1="44" y1="80" x2="916" y2="80" stroke="var(--border)" stroke-width="1" />
   </g>
 
-  <!-- Large Green Orchestration Container -->
-  <rect x="274" y="96" width="638" height="404" rx="16" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
-  <text x="300" y="130" class="t box-lbl">Agent / 编排容器</text>
+  <g transform="translate(56, 198)">
+    <rect x="0" y="0" width="104" height="104" rx="14" class="card" />
+    <circle cx="52" cy="38" r="13" class="hl-hi-plate" />
+    <path d="M 30 74 C 30 60 74 60 74 74" class="hl-hi-line" />
+    <text x="52" y="126" text-anchor="middle" class="t-heading">User</text>
+  </g>
 
-  <!-- Entry Arrow: User -> Thought -->
-  <line x1="160" y1="260" x2="354" y2="260" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
-  <text x="216" y="248" text-anchor="middle" class="t arr-lbl">任务目标</text>
+  <g transform="translate(268, 106)">
+    <rect x="0" y="0" width="648" height="362" rx="14" fill="var(--surface)" stroke="var(--emerald-stroke)" stroke-width="1.15" stroke-dasharray="5 4" />
+    <rect x="20" y="18" width="154" height="24" rx="12" fill="var(--emerald-fill)" stroke="none" />
+    <text x="97" y="34" text-anchor="middle" class="t-mono-tag c-emerald">AGENT HARNESS</text>
+  </g>
 
-  <!-- Node 1: 思考 Thought -->
-  <rect x="364" y="216" width="184" height="88" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
-  <text x="456" y="256" text-anchor="middle" class="t node-title">思考 / 规划</text>
-  <text x="456" y="279" text-anchor="middle" class="t node-sub">Thought / Plan</text>
+  <path d="M 168 250 H 352" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="220" y="238" text-anchor="middle" class="t-body">目标</text>
 
-  <!-- Arrow: Thought -> Tools -->
-  <line x1="552" y1="260" x2="684" y2="260" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
-  <text x="618" y="248" text-anchor="middle" class="t arr-lbl">行动 <tspan class="arr-en">Action</tspan></text>
+  <g transform="translate(360, 208)">
+    <rect x="0" y="0" width="192" height="84" rx="12" fill="var(--blue-fill)" stroke="none" />
+    <text x="96" y="38" text-anchor="middle" class="t-heading c-blue">思考 / 规划</text>
+    <text x="96" y="58" text-anchor="middle" class="t-mono-tag">Plan</text>
+  </g>
 
-  <!-- Node 2: 工具 / 执行 -->
-  <rect x="694" y="216" width="184" height="88" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.6"/>
-  <text x="786" y="256" text-anchor="middle" class="t" style="font-size:16px;font-weight:700;fill:#9A3412;">工具 / 执行</text>
-  <text x="786" y="279" text-anchor="middle" class="t node-sub">Tools / Execute</text>
+  <path d="M 552 250 H 684" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="618" y="238" text-anchor="middle" class="t-mono-tag">Action</text>
 
-  <!-- Observation Feedback Loop (Top dashed orthogonal) -->
-  <path d="M 786 212 L 786 154 L 456 154 L 456 208" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr-green)"/>
-  <text x="621" y="144" text-anchor="middle" class="t" style="font-size:13.5px;font-weight:700;fill:#166534;">观察 / 重规划回环 <tspan class="arr-en">Observation / Replan</tspan></text>
+  <g transform="translate(692, 208)">
+    <rect x="0" y="0" width="192" height="84" rx="12" fill="var(--amber-fill)" stroke="none" />
+    <text x="96" y="38" text-anchor="middle" class="t-heading c-amber">工具 / 执行</text>
+    <text x="96" y="58" text-anchor="middle" class="t-mono-tag">Execute</text>
+  </g>
 
-  <!-- Exit Arrow: Thought -> Final Answer -->
-  <line x1="456" y1="308" x2="456" y2="372" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
-  <text x="468" y="346" class="t node-sub">满足验收条件</text>
+  <path d="M 788 208 V 164 H 456 V 200" stroke="var(--emerald-stroke)" stroke-width="1.3" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-emerald)" />
+  <text x="622" y="154" text-anchor="middle" class="t-mono-tag c-emerald">Observe / Replan</text>
 
-  <!-- Node 3: 最终交付（实心胶囊强调出口） -->
-  <rect x="364" y="382" width="184" height="68" rx="12" fill="#2563EB"/>
-  <text x="456" y="414" text-anchor="middle" class="t pill">最终答案 / 交付</text>
-  <text x="456" y="434" text-anchor="middle" class="t" style="font-size:12px;fill:#DBEAFE;font-style:italic;">Final Answer</text>
+  <path d="M 456 292 V 376" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="472" y="340" class="t-body">达标退出</text>
 
-  <!-- Return Arrow: Final Answer -> User -->
-  <path d="M 360 416 L 112 416 L 112 340" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr-slate)"/>
-  <text x="200" y="406" text-anchor="middle" class="t arr-lbl">返回结果</text>
+  <g transform="translate(360, 384)">
+    <rect x="0" y="0" width="192" height="58" rx="12" fill="var(--blue-solid)" stroke="none" />
+    <text x="96" y="34" text-anchor="middle" class="t-pill">最终交付</text>
+  </g>
+
+  <path d="M 360 413 H 108 V 338" class="conn-dash" marker-end="url(#arrow-neutral)" />
+  <text x="196" y="401" text-anchor="middle" class="t-body">返回</text>
 </svg>
