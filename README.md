@@ -8,14 +8,14 @@
 
 <p align="center">
   <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-vint--draw-2563EB?style=flat-square" alt="Agent Skill vint-draw"></a>
-  <img src="https://img.shields.io/badge/archetypes-12_Blueprints-059669?style=flat-square" alt="12 Blueprints">
+  <img src="https://img.shields.io/badge/archetypes-16_Blueprints-059669?style=flat-square" alt="16 Blueprints">
   <img src="https://img.shields.io/badge/theme-Light_%2F_Dark-18181B?style=flat-square" alt="Light and Dark Theme">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525B?style=flat-square" alt="MIT License"></a>
 </p>
 
 Turn complex technical explanations and methodology prose into self-contained, zero-dependency, **light-first tactile hairline SVG diagrams** with restrained Tailwind macaron accents—with automatic **dark mode** adaptation and zero text overflow verification.
 
-## 12 Canonical Archetypes
+## 16 MECE Canonical Archetypes
 
 Click any preview thumbnail to inspect the raw SVG blueprint:
 
@@ -33,6 +33,10 @@ Click any preview thumbnail to inspect the raw SVG blueprint:
 | **10** | **Before / After Shift** | Paradigm transitions, workflow refactors, and side-by-side contrasts | <a href="./references/blueprints/10-before-after.svg"><img src="./references/blueprints/10-before-after.svg" width="260" alt="10 Before After Comparison" /></a> |
 | **11** | **Sequence Swimlane** | Chronological multi-actor requests, tool calls, and async callbacks | <a href="./references/blueprints/11-sequence-swimlane.svg"><img src="./references/blueprints/11-sequence-swimlane.svg" width="260" alt="11 Sequence Swimlane" /></a> |
 | **12** | **Timeline / Evolution** | Technology evolution tracks, generation upgrades, and milestones | <a href="./references/blueprints/12-timeline-evolution.svg"><img src="./references/blueprints/12-timeline-evolution.svg" width="260" alt="12 Timeline Evolution" /></a> |
+| **13** | **Hub & Spoke Topology** | 1-to-many orchestrators, multi-agent dispatch, and plugin ecosystems | <a href="./references/blueprints/13-hub-spoke.svg"><img src="./references/blueprints/13-hub-spoke.svg" width="260" alt="13 Hub and Spoke Topology" /></a> |
+| **14** | **State Machine** | Discrete lifecycle states, conditional transitions, and rework loops | <a href="./references/blueprints/14-state-machine.svg"><img src="./references/blueprints/14-state-machine.svg" width="260" alt="14 State Machine" /></a> |
+| **15** | **Funnel Pipeline** | Progressive candidate narrowing (recall → coarse → rerank → inject) | <a href="./references/blueprints/15-funnel-pipeline.svg"><img src="./references/blueprints/15-funnel-pipeline.svg" width="260" alt="15 Funnel Pipeline" /></a> |
+| **16** | **Pyramid Hierarchy** | Weighted tiers where base volume is wide and top is selective | <a href="./references/blueprints/16-pyramid-rings.svg"><img src="./references/blueprints/16-pyramid-rings.svg" width="260" alt="16 Pyramid Hierarchy" /></a> |
 
 ### Composite Example
 

@@ -1,4 +1,4 @@
-# 12 Canonical Architectures & Unified Visual System
+# 16 MECE Canonical Architectures & Unified Visual System
 
 ## 1. Unified Visual Specification（唯一视觉方案）
 
@@ -35,24 +35,32 @@
 
 ---
 
-## 2. 12 Canonical Architectures（12 大标准架构与蓝图）
+## 2. 16 MECE Canonical Architectures（金字塔 4 大母维度 × 16 套标准蓝图）
 
-出图前先匹配最贴合文章逻辑的蓝图，打开对应 SVG 复用其 `<defs>`、`<style>` 与骨架：
+按金字塔逻辑（MECE）先判别文章段落的母维度，再锁定对应蓝图：
+- **过程与流转（怎么动）**：`01` 线性步骤 · `02` 决策分流 · `05` 闭环编排 · `11` 时序泳道 · `12` 演进时间线 · `14` 状态机 · `15` 漏斗过滤
+- **结构与组成（怎么拆/连）**：`03` 层级分类树 · `04` 三角色交互扩展 · `07` 切分映射边界 · `09` 分层架构栈 · `13` 中心辐射拓扑 · `16` 金字塔权重
+- **比较与取舍（怎么选）**：`06` 四象限对比 · `10` 范式对比（Before/After）
+- **并列与归集（有哪些）**：`08` 要点卡片网格 / 痛点栈
 
 | # | 架构名称 | 适用逻辑关系 | 蓝图源码（`references/blueprints/`） | 尺寸（`viewBox`） |
 | :---: | :--- | :--- | :--- | :--- |
-| **01** | **横向步骤图** | 3–5 步线性方法论、标准流程、阶段推进 | [`01-linear-steps.svg`](blueprints/01-linear-steps.svg) | `960 × 340` |
-| **02** | **决策分流图** | YES/NO 判断门、旁路拦截与多出口路由 | [`02-decision-flowchart.svg`](blueprints/02-decision-flowchart.svg) | `960 × 560` |
-| **03** | **层级分类树** | 2–3 层 MECE 归类拆解、知识体系树 | [`03-taxonomy-tree.svg`](blueprints/03-taxonomy-tree.svg) | `960 × 460` |
-| **04** | **角色交互与 T 型扩展图** | 三角色请求响应、外挂检索/协议栈、系列图增量高亮 | [`04-role-interaction.svg`](blueprints/04-role-interaction.svg) | `960 × 560` |
-| **05** | **容器闭环编排图** | Agent 思考-行动-观察循环、反馈控制回路 | [`05-orchestration-loop.svg`](blueprints/05-orchestration-loop.svg) | `960 × 560` |
-| **06** | **四象限对比图** | 双正交问句维度对比 4 种方案适用边界 | [`06-quadrant-matrix.svg`](blueprints/06-quadrant-matrix.svg) | `960 × 560` |
-| **07** | **切分映射与容器边界图** | 输入切分、哈希/编码映射、固定容量窗口截断 | [`07-split-boundary.svg`](blueprints/07-split-boundary.svg) | `960 × 560` |
-| **08** | **要点卡片网格 / 痛点栈** | 并列 4 类策略（2×2 卡片）或 3–4 条痛点（1×3 纵列） | [`08-card-grid-stack.svg`](blueprints/08-card-grid-stack.svg) | `960 × 560` |
-| **09** | **分层架构 / 协议栈** | 系统分层抽象、协议栈拆解与右侧贯穿式护栏轨道 | [`09-layered-stack.svg`](blueprints/09-layered-stack.svg) | `960 × 540` |
-| **10** | **对比演进 / 范式切换** | Before / After 新旧范式界面与工作流对照 | [`10-before-after.svg`](blueprints/10-before-after.svg) | `960 × 500` |
-| **11** | **时序泳道图** | 多角色按时间先后顺序的请求、工具调用与异步回调 | [`11-sequence-swimlane.svg`](blueprints/11-sequence-swimlane.svg) | `960 × 540` |
-| **12** | **演进时间线 / 里程碑** | 技术演进主线、架构代际升级与阶段性里程碑 | [`12-timeline-evolution.svg`](blueprints/12-timeline-evolution.svg) | `960 × 440` |
+| **01** | **横向步骤图** | 3–5 步线性方法论、标准流程、阶段推进 | [`01-linear-steps.svg`](blueprints/01-linear-steps.svg) | `960 × 310` |
+| **02** | **决策分流图** | YES/NO 判断门、旁路拦截与多出口路由 | [`02-decision-flowchart.svg`](blueprints/02-decision-flowchart.svg) | `960 × 510` |
+| **03** | **层级分类树** | 2–3 层 MECE 归类拆解、知识体系树 | [`03-taxonomy-tree.svg`](blueprints/03-taxonomy-tree.svg) | `960 × 420` |
+| **04** | **角色交互与 T 型扩展图** | 三角色请求响应、外挂检索/协议栈、系列图增量高亮 | [`04-role-interaction.svg`](blueprints/04-role-interaction.svg) | `960 × 510` |
+| **05** | **容器闭环编排图** | Agent 思考-行动-观察循环、反馈控制回路 | [`05-orchestration-loop.svg`](blueprints/05-orchestration-loop.svg) | `960 × 500` |
+| **06** | **四象限对比图** | 双正交问句维度对比 4 种方案适用边界 | [`06-quadrant-matrix.svg`](blueprints/06-quadrant-matrix.svg) | `960 × 500` |
+| **07** | **切分映射与容器边界图** | 输入切分、哈希/编码映射、固定容量窗口截断 | [`07-split-boundary.svg`](blueprints/07-split-boundary.svg) | `960 × 470` |
+| **08** | **要点卡片网格 / 痛点栈** | 并列 4 类策略（2×2 卡片）或 3–4 条痛点（1×3 纵列） | [`08-card-grid-stack.svg`](blueprints/08-card-grid-stack.svg) | `960 × 440` |
+| **09** | **分层架构 / 协议栈** | 系统分层抽象、协议栈拆解与右侧贯穿式护栏轨道 | [`09-layered-stack.svg`](blueprints/09-layered-stack.svg) | `960 × 490` |
+| **10** | **对比演进 / 范式切换** | Before / After 新旧范式界面与工作流对照 | [`10-before-after.svg`](blueprints/10-before-after.svg) | `960 × 470` |
+| **11** | **时序泳道图** | 多角色按时间先后顺序的请求、工具调用与异步回调 | [`11-sequence-swimlane.svg`](blueprints/11-sequence-swimlane.svg) | `960 × 490` |
+| **12** | **演进时间线 / 里程碑** | 技术演进主线、架构代际升级与阶段性里程碑 | [`12-timeline-evolution.svg`](blueprints/12-timeline-evolution.svg) | `960 × 380` |
+| **13** | **中心辐射 / 多节点拓扑** | 1 对多星型调度、多 Agent 协作、插件/协议生态 | [`13-hub-spoke.svg`](blueprints/13-hub-spoke.svg) | `960 × 480` |
+| **14** | **状态机 / 生命周期** | 离散状态与条件迁移、打回返工与回滚流转 | [`14-state-machine.svg`](blueprints/14-state-machine.svg) | `960 × 420` |
+| **15** | **漏斗 / 逐级过滤管道** | 候选集逐级收敛筛选（召回 → 粗排 → 精排 → 注入） | [`15-funnel-pipeline.svg`](blueprints/15-funnel-pipeline.svg) | `960 × 470` |
+| **16** | **金字塔权重模型** | 底座宽、顶层尖的层级资源投入与权重比例 | [`16-pyramid-rings.svg`](blueprints/16-pyramid-rings.svg) | `960 × 470` |
 
 > **组合原则**：遇到复合机制（例如“先切分映射，再做 YES/NO 决策分流”），可上下组合两种骨架（参考 `examples/bloom-filter-demo.svg`），但全图仍必须保持单一双行页眉与 ≤ 5 个核心视觉区块。
 

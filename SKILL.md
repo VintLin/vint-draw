@@ -1,9 +1,9 @@
 ---
 name: vint-draw
-description: Design and draw self-contained, dual-theme (light & dark) SVG article illustrations in one unified tactile-hairline visual style by adapting 12 standardized SVG reference blueprints. Use when adding diagrams to a blog post, converting dense prose into visuals, or redrawing raster charts as SVG.
+description: Design and draw self-contained, light-first dual-theme SVG article illustrations in one unified tactile-hairline visual style by adapting 16 MECE standardized SVG reference blueprints. Use when adding diagrams to a blog post, converting dense prose into visuals, or redrawing raster charts as SVG.
 ---
 
-Produce clean, self-contained, **light-first** (with automatic Dark mode adaptation) SVG diagrams in **one unified tactile-hairline visual style** by adapting the **12 canonical SVG reference blueprints** in `references/blueprints/`.
+Produce clean, self-contained, **light-first** (with automatic Dark mode adaptation) SVG diagrams in **one unified tactile-hairline visual style** by adapting the **16 MECE canonical SVG reference blueprints** in `references/blueprints/`.
 
 All diagrams share a single design-token config ([`references/design-tokens.json`](references/design-tokens.json)) and copy the canonical `<style>` + `<defs>` verbatim from [`references/style-base.svg`](references/style-base.svg):
 - **Theme Policy (`light-first`)**: Always author **Light mode (`:root`, `#FFFFFF` canvas) as the primary default** so diagrams look crisp out-of-the-box in blogs, RSS, WeChat/Markdown, and GitHub Light. Dark mode (`#050505` canvas) is provided automatically via `@media (prefers-color-scheme: dark)` and `svg[data-theme="dark"]`—never hardcode dark-only SVGs unless explicitly requested.
@@ -16,9 +16,9 @@ All diagrams share a single design-token config ([`references/design-tokens.json
 Execute in order. Complete each step's exit check before moving on.
 
 ### 1. Audit the article and pick illustration slots
-Read the full article and select **2–4 high-leverage slots** where a diagram resolves structural complexity faster than prose. Match each slot to one of the **12 canonical blueprints** in [`references/diagram-types.md`](references/diagram-types.md). Skip sections that a 3-bullet list already clarifies.
+Read the full article and select **2–4 high-leverage slots** where a diagram resolves structural complexity faster than prose. Match each slot to one of the **16 canonical blueprints** in [`references/diagram-types.md`](references/diagram-types.md). Skip sections that a 3-bullet list already clarifies.
 
-*Done when*: each slot has a **single thesis** (one sentence stating what the reader understands in 3 seconds) and a chosen blueprint (`01`–`12`).
+*Done when*: each slot has a **single thesis** (one sentence stating what the reader understands in 3 seconds) and a chosen blueprint (`01`–`16`).
 
 ### 2. Distill the visual copy
 Before writing any SVG, compress the prose for each slot into diagram labels using [`references/visual-reduction.md`](references/visual-reduction.md). Enforce its character budgets and visual density cap (1 thesis, 1 dominant flow direction, 3–5 primary nodes).
@@ -51,8 +51,8 @@ Save SVGs to the post's asset directory (e.g. `src/content/posts/<slug>/` and it
 
 - [`references/design-tokens.json`](references/design-tokens.json) — Machine-readable single source of truth for light/dark colors, typography, radii, strokes, and canvas dimensions.
 - [`references/style-base.svg`](references/style-base.svg) — Canonical `<defs>` + `<style>` block (dot-grid, tactile shadow, arrow markers, light & dark CSS variables).
-- [`references/diagram-types.md`](references/diagram-types.md) — **Read in Step 1 & Step 3.** Maps article logic to the 12 canonical architectures and documents diff-highlighting rules.
+- [`references/diagram-types.md`](references/diagram-types.md) — **Read in Step 1 & Step 3.** Maps article logic to the 16 MECE canonical architectures (4 pyramid pillars) and documents diff-highlighting rules.
 - [`references/hairline-motifs.md`](references/hairline-motifs.md) — **Read in Step 3 when drawing UI/hardware/isometric figures.** 4-tone hairline hierarchy, tactile card bevels, and 30° isometric recipes.
 - [`references/visual-reduction.md`](references/visual-reduction.md) — **Read in Step 2 & Step 4.** Copy-compression transforms, character budgets, layout math, and the 6-item binary QA checklist.
 - [`scripts/verify-svg.mjs`](scripts/verify-svg.mjs) — **Run in Step 4.** Automated headless-Chrome `getBoundingClientRect()` verifier for text overflow, overlap, padding, and dual-theme checks.
-- `references/blueprints/` — The 12 unified-style SVG reference blueprints (`01-linear-steps.svg` through `12-timeline-evolution.svg`).
+- `references/blueprints/` — The 16 unified-style SVG reference blueprints (`01-linear-steps.svg` through `16-pyramid-rings.svg`).

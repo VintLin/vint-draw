@@ -8,14 +8,14 @@
 
 <p align="center">
   <a href="./SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-vint--draw-2563EB?style=flat-square" alt="Agent Skill vint-draw"></a>
-  <img src="https://img.shields.io/badge/archetypes-12_套蓝图-059669?style=flat-square" alt="12 套蓝图">
+  <img src="https://img.shields.io/badge/archetypes-16_套蓝图-059669?style=flat-square" alt="16 套蓝图">
   <img src="https://img.shields.io/badge/theme-Light_%2F_Dark-18181B?style=flat-square" alt="明暗双主题">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525B?style=flat-square" alt="MIT License"></a>
 </p>
 
 用同一套 **极简 Hairline 线稿 + 微拟物触感卡片 + 克制 Tailwind 马卡龙语义色** 视觉配置，将技术原理与方法论文章中的复杂段落转化为自包含、零外链、**Light-First 优先并自动适配 Dark 模式** 且经过自动几何防溢出校验的 SVG 配图。
 
-## 12 套标准原型（Archetypes）
+## 16 套 MECE 标准原型（Archetypes）
 
 点击任意缩略图可直接查看原始 SVG 蓝图：
 
@@ -33,6 +33,10 @@
 | **10** | **对比演进 / 范式切换** | Before / After 新旧范式界面与工作流对照 | <a href="./references/blueprints/10-before-after.svg"><img src="./references/blueprints/10-before-after.svg" width="260" alt="10 对比演进" /></a> |
 | **11** | **时序泳道图** | 多角色按时间先后顺序的请求、工具调用与异步回调 | <a href="./references/blueprints/11-sequence-swimlane.svg"><img src="./references/blueprints/11-sequence-swimlane.svg" width="260" alt="11 时序泳道图" /></a> |
 | **12** | **演进时间线 / 里程碑** | 技术演进主线、架构代际升级与阶段性里程碑 | <a href="./references/blueprints/12-timeline-evolution.svg"><img src="./references/blueprints/12-timeline-evolution.svg" width="260" alt="12 演进时间线" /></a> |
+| **13** | **中心辐射 / 多节点拓扑** | 1 对多星型调度、多 Agent 协作与插件/协议生态 | <a href="./references/blueprints/13-hub-spoke.svg"><img src="./references/blueprints/13-hub-spoke.svg" width="260" alt="13 中心辐射拓扑" /></a> |
+| **14** | **状态机 / 生命周期** | 离散状态流转、条件迁移、打回返工与回滚迭代 | <a href="./references/blueprints/14-state-machine.svg"><img src="./references/blueprints/14-state-machine.svg" width="260" alt="14 状态机" /></a> |
+| **15** | **漏斗 / 逐级过滤管道** | 候选集逐级收敛筛选（召回 → 粗排 → 精排 → 注入） | <a href="./references/blueprints/15-funnel-pipeline.svg"><img src="./references/blueprints/15-funnel-pipeline.svg" width="260" alt="15 漏斗过滤" /></a> |
+| **16** | **金字塔权重模型** | 底座宽、顶层尖的层级资源投入与权重比例 | <a href="./references/blueprints/16-pyramid-rings.svg"><img src="./references/blueprints/16-pyramid-rings.svg" width="260" alt="16 金字塔权重" /></a> |
 
 ### 复合实战示例
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
-  <title id="svg-title">vint-draw: 12 Tactile Hairline SVG Blueprints</title>
+  <title id="svg-title">vint-draw: 16 Tactile Hairline SVG Blueprints</title>
   <desc id="svg-desc">Light-first tactile hairline SVG diagrams powered by a 3D isometric hairline engine.</desc>
   <defs>
     <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -116,14 +116,14 @@
   <g>
     <!-- Borderless macaron badge -->
     <rect x="48" y="48" width="224" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
-    <text x="160" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · 12 BLUEPRINTS</text>
+    <text x="160" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · 16 BLUEPRINTS</text>
 
     <text x="48" y="114" class="t-display">vint-draw</text>
     <text x="48" y="144" class="t-body">Light-first tactile hairline SVG diagrams.</text>
 
     <!-- 3 Borderless macaron pills (fill-only, zero stroke) -->
     <rect x="48" y="176" width="110" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
-    <text x="103" y="195" text-anchor="middle" class="t-tag c-blue">12 Archetypes</text>
+    <text x="103" y="195" text-anchor="middle" class="t-tag c-blue">16 Archetypes</text>
 
     <rect x="168" y="176" width="106" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
     <text x="221" y="195" text-anchor="middle" class="t-tag c-emerald">Light / Dark</text>

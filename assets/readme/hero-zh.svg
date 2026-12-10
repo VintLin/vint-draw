@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="svg-title svg-desc">
-  <title id="svg-title">vint-draw：12 套 Light-First 极简 Hairline SVG 蓝图</title>
+  <title id="svg-title">vint-draw：16 套 Light-First 极简 Hairline SVG 蓝图</title>
   <desc id="svg-desc">内置 3D Hairline 几何引擎与克制马卡龙色的自包含 SVG 配图技能。</desc>
   <defs>
     <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -115,13 +115,13 @@
 
   <g>
     <rect x="48" y="48" width="212" height="26" rx="13" fill="var(--blue-fill)" stroke="none" />
-    <text x="154" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · 12 套标准蓝图</text>
+    <text x="154" y="65" text-anchor="middle" class="t-mono-tag c-blue">AGENT SKILL · 16 套标准蓝图</text>
 
     <text x="48" y="114" class="t-display">vint-draw</text>
     <text x="48" y="144" class="t-body">Light-First 极简 Hairline 3D 线稿 SVG 配图。</text>
 
     <rect x="48" y="176" width="110" height="30" rx="15" fill="var(--blue-fill)" stroke="none" />
-    <text x="103" y="195" text-anchor="middle" class="t-tag c-blue">12 套标准原型</text>
+    <text x="103" y="195" text-anchor="middle" class="t-tag c-blue">16 套标准原型</text>
 
     <rect x="168" y="176" width="104" height="30" rx="15" fill="var(--emerald-fill)" stroke="none" />
     <text x="220" y="195" text-anchor="middle" class="t-tag c-emerald">明暗双主题</text>
