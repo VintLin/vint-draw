@@ -1,0 +1,11 @@
+[submodule "references/frontend-slides"]
+	path = references/frontend-slides
+	url = https://github.com/zarazhangrui/frontend-slides.git
+
+[submodule "references/guizang-ppt-skill"]
+	path = references/guizang-ppt-skill
+	url = https://github.com/op7418/guizang-ppt-skill.git
+
+[submodule "references/oil-slide"]
+	path = references/oil-slide
+	url = https://github.com/oil-oil/oil-slide.git
