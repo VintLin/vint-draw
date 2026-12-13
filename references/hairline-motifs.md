@@ -1,25 +1,24 @@
-# Hairline 3D Isometric Engine & Clarity Boundary
+# Hairline 3D Isometric Kernel & Craft Rules (Zero Presets)
 
-To reproduce the exact architectural precision of [hairline](https://hairline.lucasmarkes.com/figures), `vint-draw` ships a zero-dependency 3D orthographic isometric engine in [`scripts/hairline-iso.mjs`](../scripts/hairline-iso.mjs) (MIT-compatible port of `iso.ts`: `Cam`, `proj`, `fitCamera`, `rrect`, `circ`, `hull`, `prism`, `facing`).
+To reproduce the exact architectural precision of [@lucasmarkes/hairline](https://hairline.lucasmarkes.com/figures) **without** recycling canned icon presets across repos, `vint-draw` ships a zero-dependency 3D orthographic isometric **math kernel** in [`scripts/hairline-kernel.mjs`](../scripts/hairline-kernel.mjs) (`createCamera`, `fitCamera`, `proj`, `facing`, `rrect`, `rings`, `circ`, `fillet`, `hull`, `ringAt`, `run`, `prism`, `isoSlab`, `isoCylinder`, `isoDot`).
 
-## 1. Clarity > Aesthetics Boundary Rule (Hard Rule)
+## 1. Zero Presets — "Find What Gives It Away" (Hard Rule)
 
-- **Use 3D Hairline components for conceptual / architectural objects**:
-  - Hero centerpiece (`hairlineHub`), App / Workspace UI (`hairlineWindow`), Layered architecture (`hairlineStack`), Card archive / knowledge deck (`hairlineDeck`), Database / storage (`hairlineDatabase`).
-- **NEVER use 3D decorative shapes where explicit indexed data is required**:
-  - Bit arrays (`0 1 0 0 1 0 1 0` with indices `0..7`), token ID tables, hash mappings, and step numbers MUST remain flat, crisp 2D indexed cards so readers can verify every index and value in 1 second.
+> *"A part with no real object features is a rounded block, and a row of rounded blocks is nothing in particular."*
 
-## 2. CLI & Module Usage
+- **Never** stamp reusable canned icons (`hub`, `deck`, `window`, etc.) across unrelated projects or diagrams.
+- Before composing any 3D fragment with `scripts/hairline-kernel.mjs`, name **2–3 unmistakable physical features** of the actual subject:
+  - *Card archive / Zettelkasten*: hollow recessed tray walls (`far`/`near` occlusion), rim thickness, front finger-pull notch, leaning upright cards (`-12°`) with beveled index tabs.
+  - *Drafting / SVG studio*: beveled drafting board, sliding T-square / caliper rule, lifted blueprint layers with corner registration pins.
+  - *README funnel / web doc*: upright editorial document sheet with recessed hero frame, 3 stepped proof rows, and clean action bar.
+  - *System care / diagnostics*: precision instrument chassis with recessed gauge bay, stepped telemetry bars, and status indicator dial.
+- **Clarity > Aesthetics**: Never replace indexed data structures (bit arrays, token IDs, tables) with decorative 3D shapes.
 
-Generate ready-to-embed `<g>` SVG fragments directly from the engine (never hand-code jagged 2D isometric diamonds):
+## 2. Hairline Craft Discipline
 
-```bash
-node scripts/hairline-iso.mjs hub --cx 214 --cy 140 --scale 1.2 --accent blue
-node scripts/hairline-iso.mjs stack --cx 69 --cy 112 --scale 0.9 --accent rose
-node scripts/hairline-iso.mjs window --cx 183 --cy 72 --scale 0.92 --accent emerald
-node scripts/hairline-iso.mjs deck --cx 183 --cy 74 --scale 0.92 --accent rose
-node scripts/hairline-iso.mjs database --cx 46 --cy 38 --scale 0.72 --accent amber
-```
+1. **Bright outside, dim inside (`rings` inset crease)**: Always pair outer silhouette (`hl-sil` / `hl-hi-plate`) with an inset inner ring (`1.2–1.8u`) for the recessed top crease (`hl-crease`).
+2. **Single `hi` stroke accent**: Elevate only the focal part to `hl-hi-plate` (plus optional subtle `--*-fill` tint). Zero solid black slabs.
+3. **Honest occlusion**: Draw back-to-front (`far` tray walls → interior parts → `near` opaque front wall); draw dashed alignment guides behind the plates they support.
 
 ## 3. Card Fill / Stroke Mutual Exclusion
 

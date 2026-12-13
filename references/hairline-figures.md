@@ -4,7 +4,7 @@ Use this branch when drawing **text-free, minimal hairline figures** (`viewBox="
 
 ## 1. Visual & Token Contract
 
-All hairline figures share the 4-tone dual-theme token ramp and orthographic projection math (compatible with `scripts/hairline-iso.mjs` and `@lucasmarkes/hairline`):
+All hairline figures share the 4-tone dual-theme token ramp and orthographic projection math (compatible with `scripts/hairline-kernel.mjs` and `@lucasmarkes/hairline`):
 
 - **Tokens (`--hairline-*`)**:
   - Light default: `--hairline-plate: #ffffff`, `--hairline-hi: #232327`, `--hairline-edge: #a4a4ac`, `--hairline-mid: #c3c3c9`, `--hairline-lo: #e0e0e4`, `--hairline-stroke: 0.9`.
