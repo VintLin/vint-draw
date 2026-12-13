@@ -72,8 +72,17 @@ function staticChecks(file, src) {
   if (/<image\b/i.test(src)) {
     issues.push({ level: "error", msg: "External or embedded raster <image> is forbidden" });
   }
-  // Enforce strict vintlin.com 2-weight (400/500) & zero inline font override typography
+  // Guard against CSS fill overriding SVG fill="none" on open paths (destroys hollow 3D perspective)
   const bodyNoStyle = src.replace(/<style>[\s\S]*?<\/style>/g, "");
+  if (/class="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"]*"[^>]*\bfill="none"|\bfill="none"[^>]*class="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b/i.test(bodyNoStyle)) {
+    issues.push({ level: "error", msg: "CSS .hl-sil/.hl-*-plate overrides fill=\"none\"; use stroke-only .hl-edge-line/.hl-hi-line/.hl-lo-line/.hl-crease instead" });
+  }
+  const openPlatePaths = [...bodyNoStyle.matchAll(/<path\b[^>]*\bd="([^"]+)"[^>]*\bclass="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"]*"[^>]*>/gi)]
+    .filter((m) => !/[Zz]\s*$/.test(m[1].trim()));
+  if (openPlatePaths.length > 0) {
+    issues.push({ level: "error", msg: `Filled .hl-sil/.hl-*-plate used on ${openPlatePaths.length} open (non-Z) <path>(s); use stroke-only .hl-*-line class` });
+  }
+  // Enforce strict vintlin.com 2-weight (400/500) & zero inline font override typography
   const inlineSizeMatches = bodyNoStyle.match(/\bfont-size="[^"]+"/g);
   if (inlineSizeMatches) {
     issues.push({ level: "error", msg: `Inline font-size overrides forbidden (${inlineSizeMatches.length} found); use canonical .t-* classes` });

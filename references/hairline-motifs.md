@@ -31,7 +31,7 @@ To reproduce the exact architectural precision of [@lucasmarkes/hairline](https:
 
 1. **Bright outside, dim inside (`rings` inset crease)**: Always pair outer silhouette (`hl-sil` / `hl-hi-plate`) with an inset inner ring (`1.2–1.8u`) for the recessed top crease (`hl-crease`).
 2. **Single `hi` stroke accent**: Elevate only the focal part to `hl-hi-plate` (plus optional subtle `--*-fill` tint painted **beneath** the crisp `hl-hi-line` outline). Zero solid black slabs.
-3. **Honest occlusion**: Draw back-to-front (`far` tray walls → interior parts → `near` opaque front wall); draw dashed alignment guides behind the plates they support.
+3. **Honest occlusion & open-path stroke rule**: Draw back-to-front (`far` tray walls → interior parts → `near` opaque front wall); draw dashed alignment guides behind the plates they support. Use `.hl-sil` / `.hl-*-plate` **only** on closed (`Z`) faces—never pair them with `fill="none"` on open paths (CSS overrides the attribute and fills the hollow box); use `.hl-edge-line` / `.hl-hi-line` / `.hl-lo-line` / `.hl-crease` for open outlines.
 
 ## 3. Card Fill / Stroke Mutual Exclusion
 
