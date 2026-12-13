@@ -36,18 +36,102 @@
       "medium": 500
     },
     "classes": {
-      "t-display": { "font": "sans", "size": 24, "weight": 500, "letterSpacing": "-0.02em", "color": "ink", "blogRef": "Hero brand mark only" },
-      "t-title": { "font": "sans", "size": 17, "weight": 500, "letterSpacing": "-0.01em", "color": "ink", "blogRef": ".article-title (1.0625rem)" },
-      "t-heading": { "font": "sans", "size": 14, "weight": 500, "letterSpacing": "-0.01em", "color": "ink", "blogRef": "--text-sm / .tool-name (0.875rem)" },
-      "t-body": { "font": "sans", "size": 13, "weight": 400, "letterSpacing": "0", "color": "body", "blogRef": ".tool-description (0.8125rem)" },
-      "t-sub": { "font": "sans", "size": 12.5, "weight": 400, "letterSpacing": "0", "color": "muted", "blogRef": "--text-xs (0.78125rem)" },
-      "t-pill": { "font": "sans", "size": 12.5, "weight": 500, "letterSpacing": "0", "color": "onSolid", "blogRef": "Solid semantic pill text" },
-      "t-tag": { "font": "sans", "size": 11, "weight": 500, "letterSpacing": "0.01em", "color": "body", "blogRef": ".tool-tags (0.6875rem)" },
-      "t-mono": { "font": "mono", "size": 12.5, "weight": 400, "letterSpacing": "0.02em", "color": "muted", "blogRef": ".ds-section-label / .page-kicker (0.78125rem)" },
-      "t-mono-ink": { "font": "mono", "size": 12.5, "weight": 400, "letterSpacing": "0.02em", "color": "ink", "blogRef": "High-contrast inline code / value" },
-      "t-mono-tag": { "font": "mono", "size": 11, "weight": 400, "letterSpacing": "0.02em", "color": "muted", "blogRef": "Compact mono badge / ID / arrow label" },
-      "t-mono-lg": { "font": "mono", "size": 15, "weight": 400, "letterSpacing": "0", "color": "ink", "blogRef": "--text-base (0.9375rem) mono cell" },
-      "t-marker": { "font": "sans", "size": 13, "weight": 400, "letterSpacing": "0", "color": "markerInk", "blogRef": ".ds-marker.is-drawn" }
+      "t-display": {
+        "font": "sans",
+        "size": 24,
+        "weight": 500,
+        "letterSpacing": "-0.02em",
+        "color": "ink",
+        "blogRef": "Hero brand mark only"
+      },
+      "t-title": {
+        "font": "sans",
+        "size": 17,
+        "weight": 500,
+        "letterSpacing": "-0.01em",
+        "color": "ink",
+        "blogRef": ".article-title (1.0625rem)"
+      },
+      "t-heading": {
+        "font": "sans",
+        "size": 14,
+        "weight": 500,
+        "letterSpacing": "-0.01em",
+        "color": "ink",
+        "blogRef": "--text-sm / .tool-name (0.875rem)"
+      },
+      "t-body": {
+        "font": "sans",
+        "size": 13,
+        "weight": 400,
+        "letterSpacing": "0",
+        "color": "body",
+        "blogRef": ".tool-description (0.8125rem)"
+      },
+      "t-sub": {
+        "font": "sans",
+        "size": 12.5,
+        "weight": 400,
+        "letterSpacing": "0",
+        "color": "muted",
+        "blogRef": "--text-xs (0.78125rem)"
+      },
+      "t-pill": {
+        "font": "sans",
+        "size": 12.5,
+        "weight": 500,
+        "letterSpacing": "0",
+        "color": "onSolid",
+        "blogRef": "Solid semantic pill text"
+      },
+      "t-tag": {
+        "font": "sans",
+        "size": 11,
+        "weight": 500,
+        "letterSpacing": "0.01em",
+        "color": "body",
+        "blogRef": ".tool-tags (0.6875rem)"
+      },
+      "t-mono": {
+        "font": "mono",
+        "size": 12.5,
+        "weight": 400,
+        "letterSpacing": "0.02em",
+        "color": "muted",
+        "blogRef": ".ds-section-label / .page-kicker (0.78125rem)"
+      },
+      "t-mono-ink": {
+        "font": "mono",
+        "size": 12.5,
+        "weight": 400,
+        "letterSpacing": "0.02em",
+        "color": "ink",
+        "blogRef": "High-contrast inline code / value"
+      },
+      "t-mono-tag": {
+        "font": "mono",
+        "size": 11,
+        "weight": 400,
+        "letterSpacing": "0.02em",
+        "color": "muted",
+        "blogRef": "Compact mono badge / ID / arrow label"
+      },
+      "t-mono-lg": {
+        "font": "mono",
+        "size": 15,
+        "weight": 400,
+        "letterSpacing": "0",
+        "color": "ink",
+        "blogRef": "--text-base (0.9375rem) mono cell"
+      },
+      "t-marker": {
+        "font": "sans",
+        "size": 13,
+        "weight": 400,
+        "letterSpacing": "0",
+        "color": "markerInk",
+        "blogRef": ".ds-marker.is-drawn"
+      }
     }
   },
   "marker": {
@@ -59,9 +143,22 @@
     "maxPerDiagram": 1
   },
   "connectors": {
-    "solid": { "class": "conn", "strokeWidth": 1.15, "usage": "Structural hierarchy, sync calls, timeline spine" },
-    "dashed": { "class": "conn-dash", "strokeWidth": 1.15, "dasharray": "5 4", "usage": "Data flow, async returns, conditional routing, diff extensions" },
-    "chevron": { "class": "chevron", "strokeWidth": 1.35, "usage": "Lineless > or v chevron for tight gaps (< 36px) such as adjacent step cards or stacked layers" },
+    "solid": {
+      "class": "conn",
+      "strokeWidth": 1.15,
+      "usage": "Structural hierarchy, sync calls, timeline spine"
+    },
+    "dashed": {
+      "class": "conn-dash",
+      "strokeWidth": 1.15,
+      "dasharray": "5 4",
+      "usage": "Data flow, async returns, conditional routing, diff extensions"
+    },
+    "chevron": {
+      "class": "chevron",
+      "strokeWidth": 1.35,
+      "usage": "Lineless > or v chevron for tight gaps (< 36px) such as adjacent step cards or stacked layers"
+    },
     "branchLabels": "Prefer borderless macaron-colored text (.t-mono + .c-rose / .c-amber / .c-blue / .c-emerald) for short branch tags like YES / NO instead of wrapping them in bordered pills."
   },
   "themes": {
@@ -91,19 +188,54 @@
         "stroke": 0.9
       },
       "accents": {
-        "blue": { "fill": "#EFF6FF", "fillStrong": "#DBEAFE", "stroke": "#60A5FA", "solid": "#2563EB", "text": "#1D4ED8", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "#FFFBEB", "fillStrong": "#FEF3C7", "stroke": "#F59E0B", "solid": "#D97706", "text": "#B45309", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "#ECFDF5", "fillStrong": "#D1FAE5", "stroke": "#34D399", "solid": "#059669", "text": "#047857", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "#FFF1F2", "fillStrong": "#FFE4E6", "stroke": "#FB7185", "solid": "#E11D48", "text": "#BE123C", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "#F5F3FF", "fillStrong": "#EDE9FE", "stroke": "#A78BFA", "solid": "#7C3AED", "text": "#6D28D9", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "#EFF6FF",
+          "fillStrong": "#DBEAFE",
+          "stroke": "#60A5FA",
+          "solid": "#2563EB",
+          "text": "#1D4ED8",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "#FFFBEB",
+          "fillStrong": "#FEF3C7",
+          "stroke": "#F59E0B",
+          "solid": "#D97706",
+          "text": "#B45309",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "#ECFDF5",
+          "fillStrong": "#D1FAE5",
+          "stroke": "#34D399",
+          "solid": "#059669",
+          "text": "#047857",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "#FFF1F2",
+          "fillStrong": "#FFE4E6",
+          "stroke": "#FB7185",
+          "solid": "#E11D48",
+          "text": "#BE123C",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "#F5F3FF",
+          "fillStrong": "#EDE9FE",
+          "stroke": "#A78BFA",
+          "solid": "#7C3AED",
+          "text": "#6D28D9",
+          "onSolid": "#FFFFFF"
+        }
       }
     },
     "dark": {
       "canvas": "#050505",
       "canvasBorder": "rgba(255, 255, 255, 0.09)",
-      "surface": "#1B1B20",
-      "surfaceSubtle": "#232329",
-      "surfaceMuted": "#2A2A32",
+      "surface": "#111113",
+      "surfaceSubtle": "#18181B",
+      "surfaceMuted": "#232329",
       "gridDot": "rgba(255, 255, 255, 0.08)",
       "bevelTop": "rgba(255, 255, 255, 0.06)",
       "ink": "#F4F4F5",
@@ -124,12 +256,48 @@
         "stroke": 0.9
       },
       "accents": {
-        "blue": { "fill": "rgba(96, 165, 250, 0.16)", "fillStrong": "rgba(96, 165, 250, 0.24)", "stroke": "#60A5FA", "solid": "#3B82F6", "text": "#93C5FD", "onSolid": "#FFFFFF" },
-        "amber": { "fill": "rgba(251, 146, 60, 0.16)", "fillStrong": "rgba(251, 146, 60, 0.24)", "stroke": "#FB923C", "solid": "#F97316", "text": "#FDBA74", "onSolid": "#FFFFFF" },
-        "emerald": { "fill": "rgba(52, 211, 153, 0.15)", "fillStrong": "rgba(52, 211, 153, 0.23)", "stroke": "#34D399", "solid": "#10B981", "text": "#6EE7B7", "onSolid": "#FFFFFF" },
-        "rose": { "fill": "rgba(251, 113, 133, 0.16)", "fillStrong": "rgba(251, 113, 133, 0.24)", "stroke": "#FB7185", "solid": "#F43F5E", "text": "#FDA4AF", "onSolid": "#FFFFFF" },
-        "violet": { "fill": "rgba(167, 139, 250, 0.16)", "fillStrong": "rgba(167, 139, 250, 0.24)", "stroke": "#A78BFA", "solid": "#8B5CF6", "text": "#C4B5FD", "onSolid": "#FFFFFF" }
+        "blue": {
+          "fill": "rgba(96, 165, 250, 0.16)",
+          "fillStrong": "rgba(96, 165, 250, 0.24)",
+          "stroke": "#60A5FA",
+          "solid": "#3B82F6",
+          "text": "#93C5FD",
+          "onSolid": "#FFFFFF"
+        },
+        "amber": {
+          "fill": "rgba(251, 146, 60, 0.16)",
+          "fillStrong": "rgba(251, 146, 60, 0.24)",
+          "stroke": "#FB923C",
+          "solid": "#F97316",
+          "text": "#FDBA74",
+          "onSolid": "#FFFFFF"
+        },
+        "emerald": {
+          "fill": "rgba(52, 211, 153, 0.15)",
+          "fillStrong": "rgba(52, 211, 153, 0.23)",
+          "stroke": "#34D399",
+          "solid": "#10B981",
+          "text": "#6EE7B7",
+          "onSolid": "#FFFFFF"
+        },
+        "rose": {
+          "fill": "rgba(251, 113, 133, 0.16)",
+          "fillStrong": "rgba(251, 113, 133, 0.24)",
+          "stroke": "#FB7185",
+          "solid": "#F43F5E",
+          "text": "#FDA4AF",
+          "onSolid": "#FFFFFF"
+        },
+        "violet": {
+          "fill": "rgba(167, 139, 250, 0.16)",
+          "fillStrong": "rgba(167, 139, 250, 0.24)",
+          "stroke": "#A78BFA",
+          "solid": "#8B5CF6",
+          "text": "#C4B5FD",
+          "onSolid": "#FFFFFF"
+        }
       }
     }
-  }
+  },
+  "_syncedFrom": "vint-design-core/tokens/core-tokens.json"
 }

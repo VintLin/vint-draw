@@ -1,5 +1,7 @@
+// @generated from vint-design-core/kernel/hairline-kernel.mjs — DO NOT EDIT DIRECTLY.
+// Edit upstream in 010_vint-design-core and run: node ../010_vint-design-core/scripts/sync.mjs --sync
 /**
- * vint-draw Hairline 3D Isometric Geometry Kernel (zero canned presets).
+ * Vint Design Hairline 3D Isometric Geometry Kernel (zero canned presets).
  *
  * Pure orthographic isometric math primitives following @lucasmarkes/hairline:
  *   - Rule 09 (radius): outer rounded ring for silhouette + inset innerRing for dim top crease
@@ -7,12 +9,15 @@
  *   - Rule 04 (accent): bright outside (`hl-hi-plate`), dim inside (`hl-crease`)
  *
  * Exports:
- *   createCamera, fitCamera, proj, facing, rrect, rings, circ, fillet, hull,
- *   ringAt, run, prism, isoSlab, isoCylinder, isoDot, poly, seg, openPath.
+ *   rad, r2, clamp, poly, seg, openPath,
+ *   createCamera, Cam, proj, unproj, fitCamera, fit, facing,
+ *   rrect, rings, fillet, circ, hull, ringAt, run, prism,
+ *   isoSlab, isoCylinder, isoDot.
  */
 
-const rad = (d) => (d * Math.PI) / 180;
-const r2 = (n) => Math.round(n * 100) / 100;
+export const rad = (d) => (d * Math.PI) / 180;
+export const r2 = (n) => Math.round(n * 100) / 100;
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 export const poly = (pts) => "M" + pts.map((p) => `${r2(p[0])} ${r2(p[1])}`).join("L") + "Z";
 export const seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
@@ -21,6 +26,11 @@ export const openPath = (pts) => (pts.length < 2 ? "" : "M" + pts.map((p) => `${
 /** Create orthographic isometric camera (default 2:1 view: azDeg=45, k=0.5) */
 export function createCamera({ azDeg = 45, k = 0.5, scale = 1, ox = 0, oy = 0 } = {}) {
   return { az: rad(azDeg), k, S: scale, ox, oy };
+}
+
+/** Positional shorthand for browser/figure callers */
+export function Cam(azDeg = 45, k = 0.5, scale = 1) {
+  return { az: rad(azDeg), k, S: scale, ox: 0, oy: 0 };
 }
 
 export function proj(C) {
@@ -32,6 +42,16 @@ export function proj(C) {
     const Y = x * s + y * c;
     return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
   };
+}
+
+/** Inverse projection from screen (sx, sy) onto horizontal plane z */
+export function unproj(C, sx, sy, z = 0) {
+  const c = Math.cos(C.az);
+  const s = Math.sin(C.az);
+  const zf = Math.sqrt(1 - C.k * C.k);
+  const X = (sx - C.ox) / C.S;
+  const Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+  return [X * c + Y * s, -X * s + Y * c];
 }
 
 export function fitCamera(C, pts3d, cx, cy) {
@@ -51,8 +71,10 @@ export function fitCamera(C, pts3d, cx, cy) {
   return C;
 }
 
+export const fit = fitCamera;
+
 /** 3D rounded rectangle ring with outward normals (nu, nv) */
-export function rrect(u0, v0, u1, v1, r, n = 8) {
+export function rrect(u0, v0, u1, v1, r = 5, n = 8) {
   r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
   const out = [];
   const corners = [
@@ -72,7 +94,11 @@ export function rrect(u0, v0, u1, v1, r, n = 8) {
   return out;
 }
 
-/** Paired outer + inset inner rings (Hairline Rule 09) */
+/**
+ * Paired outer + inset inner rings (Hairline Rule 09):
+ * outer ring defines the bright silhouette; inner ring inset by `inset` (1.2–2.0u)
+ * defines the subtle recessed top crease.
+ */
 export function rings(u0, v0, u1, v1, r = 5, inset = 1.4, n = 8) {
   const b = Math.min(inset, Math.max(0, r * 0.45), (u1 - u0) * 0.12, (v1 - v0) * 0.12);
   const outer = rrect(u0, v0, u1, v1, r, n);
@@ -173,7 +199,7 @@ export function prism(P, frontFn, ring, innerRing, z0, z1) {
   return { sil, crease, topPoly };
 }
 
-/** Render a 3D rounded slab with authentic Hairline inset crease */
+/** Render a 3D rounded slab with authentic Hairline inset crease (Rule 09) */
 export function isoSlab(P, frontFn, {
   x0, y0, x1, y1, z0, z1, r = 5, inset = 1.4, steps = 8,
   silClass = "hl-sil",
@@ -212,7 +238,7 @@ export function isoCylinder(P, frontFn, {
   return parts.join("\n");
 }
 
-/** Render a crisp projected isometric dot */
+/** Render a crisp projected isometric dot (elliptical indicator on a plane) */
 export function isoDot(C, P, x, y, z, radius = 1.8, cls = "c-ink") {
   const [cx, cy] = P(x, y, z);
   const rx = r2(radius * C.S);

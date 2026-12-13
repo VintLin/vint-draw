@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { checkHairlineSvgMarkup } from "./hairline-craft-rules.mjs";
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -72,15 +73,10 @@ function staticChecks(file, src) {
   if (/<image\b/i.test(src)) {
     issues.push({ level: "error", msg: "External or embedded raster <image> is forbidden" });
   }
-  // Guard against CSS fill overriding SVG fill="none" on open paths (destroys hollow 3D perspective)
+  // Guard against CSS fill overriding SVG fill="none" & open (non-Z) plate paths (shared SSOT craft rules)
   const bodyNoStyle = src.replace(/<style>[\s\S]*?<\/style>/g, "");
-  if (/class="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"]*"[^>]*\bfill="none"|\bfill="none"[^>]*class="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b/i.test(bodyNoStyle)) {
-    issues.push({ level: "error", msg: "CSS .hl-sil/.hl-*-plate overrides fill=\"none\"; use stroke-only .hl-edge-line/.hl-hi-line/.hl-lo-line/.hl-crease instead" });
-  }
-  const openPlatePaths = [...bodyNoStyle.matchAll(/<path\b[^>]*\bd="([^"]+)"[^>]*\bclass="[^"]*\bhl-(?:sil|hi-plate|lo-plate|plate)\b[^"]*"[^>]*>/gi)]
-    .filter((m) => !/[Zz]\s*$/.test(m[1].trim()));
-  if (openPlatePaths.length > 0) {
-    issues.push({ level: "error", msg: `Filled .hl-sil/.hl-*-plate used on ${openPlatePaths.length} open (non-Z) <path>(s); use stroke-only .hl-*-line class` });
+  for (const craftIssue of checkHairlineSvgMarkup(src)) {
+    issues.push({ level: craftIssue.level, msg: craftIssue.msg });
   }
   // Enforce strict vintlin.com 2-weight (400/500) & zero inline font override typography
   const inlineSizeMatches = bodyNoStyle.match(/\bfont-size="[^"]+"/g);

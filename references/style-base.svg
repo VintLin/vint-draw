@@ -31,6 +31,7 @@
   </defs>
   <style>
     :root {
+      /* @generated:core-tokens:light:start */
       --canvas: #FFFFFF; --canvas-border: rgba(9, 9, 11, 0.09);
       --surface: #FFFFFF; --surface-subtle: #F4F4F2; --surface-muted: #ECECE8;
       --grid-dot: rgba(24, 24, 27, 0.075); --bevel-top: rgba(255, 255, 255, 0.65);
@@ -44,36 +45,41 @@
       --rose-fill: #FFF1F2; --rose-strong: #FFE4E6; --rose-stroke: #FB7185; --rose-solid: #E11D48; --rose-text: #BE123C;
       --violet-fill: #F5F3FF; --violet-strong: #EDE9FE; --violet-stroke: #A78BFA; --violet-solid: #7C3AED; --violet-text: #6D28D9;
       --on-solid: #FFFFFF;
+      /* @generated:core-tokens:light:end */
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
+        /* @generated:core-tokens:dark:start */
         --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
-        --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
-        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
-        --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+        --surface: #111113; --surface-subtle: #18181B; --surface-muted: #232329;
+        --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.06);
+        --ink: #F4F4F5; --body: #A1A1AA; --muted: #71717A; --subtle: #52525B;
         --marker: #FFD43B; --marker-ink: #18181B;
-        --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
-        --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+        --border: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.18); --connector: #A1A1AA;
+        --hl-hi: #D0D6E0; --hl-edge: #5B5D64; --hl-mid: #3E3E44; --hl-lo: #29292D; --hl-plate: #111113;
         --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
         --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
         --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
         --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
         --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+        /* @generated:core-tokens:dark:end */
       }
     }
     svg[data-theme="dark"] {
+      /* @generated:core-tokens:dark:start */
       --canvas: #050505; --canvas-border: rgba(255, 255, 255, 0.09);
-      --surface: #1B1B20; --surface-subtle: #232329; --surface-muted: #2A2A32;
-      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.07);
-      --ink: #F4F4F5; --body: #B4B4BC; --muted: #82828C; --subtle: #52525B;
+      --surface: #111113; --surface-subtle: #18181B; --surface-muted: #232329;
+      --grid-dot: rgba(255, 255, 255, 0.08); --bevel-top: rgba(255, 255, 255, 0.06);
+      --ink: #F4F4F5; --body: #A1A1AA; --muted: #71717A; --subtle: #52525B;
       --marker: #FFD43B; --marker-ink: #18181B;
-      --border: rgba(255, 255, 255, 0.12); --border-strong: rgba(255, 255, 255, 0.22); --connector: #A1A1AA;
-      --hl-hi: #D8DEE9; --hl-edge: #737782; --hl-mid: #50535C; --hl-lo: #383A42; --hl-plate: #1B1B20;
+      --border: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.18); --connector: #A1A1AA;
+      --hl-hi: #D0D6E0; --hl-edge: #5B5D64; --hl-mid: #3E3E44; --hl-lo: #29292D; --hl-plate: #111113;
       --blue-fill: rgba(96, 165, 250, 0.16); --blue-strong: rgba(96, 165, 250, 0.24); --blue-stroke: #60A5FA; --blue-solid: #3B82F6; --blue-text: #93C5FD;
       --amber-fill: rgba(251, 146, 60, 0.16); --amber-strong: rgba(251, 146, 60, 0.24); --amber-stroke: #FB923C; --amber-solid: #F97316; --amber-text: #FDBA74;
       --emerald-fill: rgba(52, 211, 153, 0.15); --emerald-strong: rgba(52, 211, 153, 0.23); --emerald-stroke: #34D399; --emerald-solid: #10B981; --emerald-text: #6EE7B7;
       --rose-fill: rgba(251, 113, 133, 0.16); --rose-strong: rgba(251, 113, 133, 0.24); --rose-stroke: #FB7185; --rose-solid: #F43F5E; --rose-text: #FDA4AF;
       --violet-fill: rgba(167, 139, 250, 0.16); --violet-strong: rgba(167, 139, 250, 0.24); --violet-stroke: #A78BFA; --violet-solid: #8B5CF6; --violet-text: #C4B5FD;
+      /* @generated:core-tokens:dark:end */
     }
     svg, text { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-synthesis: none; }
     text { font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 400; }
