@@ -40,11 +40,11 @@ Read **only** the matching SVG file in `references/blueprints/` (e.g. `09-layere
 Generate a standalone SVG file that strictly inherits [`references/style-base.svg`](references/style-base.svg):
 - Keep the two-row header (`eyebrow` → `title` → `subtitle`), `prefers-color-scheme: dark` + `data-theme="dark"` CSS variables, and CJK-first font stack.
 - Draw any new role/object/UI icons using the 4-tone hairline classes (`.hl-hi`, `.hl-edge`, `.hl-mid`, `.hl-lo`) and restrained macaron spot fills (never embed raster `<image>` or emojis).
-- Run the automated geometry verifier:
+- Run the automated geometry verifier and **visually inspect the rendered PNG** (3-question blind self-audit in `references/hairline-motifs.md` Gate 3: 3-second blind recognition, zero floating/clipping parts, zero redundant stacked plates):
   ```bash
-  node scripts/verify-svg.mjs --strict <path-to-svg>
+  node scripts/verify-svg.mjs --strict --render /tmp/vint-draw-preview <path-to-svg>
   ```
-  Fix every reported text overlap, box overflow, tight padding (`< 8px`), or canvas-clip issue until it exits `0`.
+  Fix every reported geometry error or visual defect until both the verifier exits `0` and the rendered PNG passes visual inspection.
 
 *Done when*: `verify-svg.mjs --strict` exits `0` with 0 errors and 0 warnings, and all 6 checks in [`references/visual-reduction.md`](references/visual-reduction.md) pass.
 

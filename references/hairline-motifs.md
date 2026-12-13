@@ -14,10 +14,23 @@ To reproduce the exact architectural precision of [@lucasmarkes/hairline](https:
   - *System care / diagnostics*: precision instrument chassis with recessed gauge bay, stepped telemetry bars, and status indicator dial.
 - **Clarity > Aesthetics**: Never replace indexed data structures (bit arrays, token IDs, tables) with decorative 3D shapes.
 
-## 2. Hairline Craft Discipline
+## 2. Three Hard Gates for One-Shot Quality
+
+1. **Gate 1 — 3-Second Blind Concept Check (before writing coordinates)**:
+   Write one line: `Subject -> Unmistakable Object -> 3 Signature Features`. If hiding the title leaves only "a base with 2–3 stacked rounded plates" (and the topic is not literally a layered stack), reject the concept and rethink before coding.
+2. **Gate 2 — Single-Layer Default & Shared `zContact` Variable**:
+   Default to **one single base surface** (no decorative pancake stacking). Any touching parts (pen nib touching an anchor, ruler resting on a board, cards seated in a tray) MUST share one `zContact` variable in code—never hardcode independent `z` values that cause floating air gaps or clipping.
+3. **Gate 3 — Mandatory Render & 3-Question Visual Self-Audit (before handoff)**:
+   Passing `verify-svg.mjs --strict` is necessary but **not sufficient**. Always render to PNG (`--render`) and inspect the image with vision, answering:
+   - *Blind recognition*: Hide adjacent text—can a stranger identify the subject in 3 seconds?
+   - *Physical honesty*: Any floating gap, clipping across focal lines, or tinted fill softening an outer `hl-hi` stroke?
+   - *Subtraction*: Would removing any redundant plate make the composition cleaner?
+   Fix every "no" before delivering.
+
+## 3. Hairline Craft Discipline
 
 1. **Bright outside, dim inside (`rings` inset crease)**: Always pair outer silhouette (`hl-sil` / `hl-hi-plate`) with an inset inner ring (`1.2–1.8u`) for the recessed top crease (`hl-crease`).
-2. **Single `hi` stroke accent**: Elevate only the focal part to `hl-hi-plate` (plus optional subtle `--*-fill` tint). Zero solid black slabs.
+2. **Single `hi` stroke accent**: Elevate only the focal part to `hl-hi-plate` (plus optional subtle `--*-fill` tint painted **beneath** the crisp `hl-hi-line` outline). Zero solid black slabs.
 3. **Honest occlusion**: Draw back-to-front (`far` tray walls → interior parts → `near` opaque front wall); draw dashed alignment guides behind the plates they support.
 
 ## 3. Card Fill / Stroke Mutual Exclusion
