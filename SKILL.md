@@ -10,7 +10,7 @@ Produce clean, self-contained, **light-first** (with automatic Dark mode adaptat
 1. **`light-first` dual theme**: Inherit `<style>` + `<defs>` verbatim from [`references/style-base.svg`](references/style-base.svg) and tokens from [`references/design-tokens.json`](references/design-tokens.json). Author Light (`#FFFFFF`) on `:root` and support Dark (`#050505`) via `@media (prefers-color-scheme: dark)` + `svg[data-theme="dark"]`.
 2. **Canvas & `2-weight cap`**: Use `viewBox="0 0 960 H"`, `rx="14"` rounded canvas with dot-grid, two-row editorial header (`.t-mono` → `.t-title` → `.t-sub`), and **only weights `400` / `500`** (`DM Mono` always `400`, zero inline `font-size`/`font-weight` overrides).
 3. **`fill/stroke` mutual exclusion & symmetry**: Give every `<rect>` card either a borderless macaron fill (`stroke="none"`) or neutral `var(--surface)` with a hairline border—never both. Keep sibling cards identical in height, icon column, and text `x`; nested pills inside tinted cards use `fill="var(--canvas)" stroke="none"`.
-4. **Zero-preset 3D kernel & Clarity > Aesthetics**: Compose bespoke 3D fragments with [`scripts/hairline-kernel.mjs`](scripts/hairline-kernel.mjs) following the 3 Hard Gates in [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md). Never replace indexed data structures (bit arrays, token IDs, tables) with decorative 3D shapes.
+4. **Zero-preset 3D kernel & Clarity > Aesthetics**: Compose bespoke 3D fragments with [`scripts/hairline-kernel.mjs`](scripts/hairline-kernel.mjs) following the Hard Craft Gates in [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md). Never replace indexed data structures (bit arrays, token IDs, tables) with decorative 3D shapes.
 
 ## Mode selection
 
@@ -56,7 +56,7 @@ Save SVGs to the post's asset directory (and its `public/` mirror when the repo 
 - [`references/design-tokens.json`](references/design-tokens.json) & [`references/style-base.svg`](references/style-base.svg) — Synced SSOT light/dark tokens and canonical `<defs>` + `<style>` block.
 - [`references/mece-topologies.md`](references/mece-topologies.md) & [`references/diagram-types.md`](references/diagram-types.md) — **Read in Step 1 & Step 3.** 16 MECE topology router, blueprint file/viewBox mapping, typography table, and diff-highlighting rules.
 - [`references/data-charts.md`](references/data-charts.md) — **Read in Step 1 & Step 3 for quantitative data.** 12 MECE Hairline data charts (`D01`–`D12`, incl. bold ring, pie, waterfall, radar, heatmap).
-- [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md) & [`references/hairline-motifs.md`](references/hairline-motifs.md) — **Read in Step 3 & Step 4 for custom 3D/UI fragments.** Zero-preset Hard Craft Gates, `scripts/hairline-kernel.mjs` discipline, and `.ds-marker` specs.
+- [`references/hairline-craft-gates.md`](references/hairline-craft-gates.md) & [`references/hairline-motifs.md`](references/hairline-motifs.md) — **Read in Step 3 & Step 4 for custom 3D/UI fragments.** Hard Craft Gates, kernel primitives, hardware detail/leader vocabulary, and `.ds-marker` specs.
 - [`references/hairline-figures.md`](references/hairline-figures.md) — **Read for standalone static/interactive `400×320` figures.**
 - [`references/visual-reduction.md`](references/visual-reduction.md) — **Read in Step 2 & Step 4.** Copy-compression budgets and 6-item binary QA checklist.
 - [`scripts/verify-svg.mjs`](scripts/verify-svg.mjs) — **Run in Step 4.** Automated headless-Chrome geometry, craft-rule, and dual-theme verifier.
